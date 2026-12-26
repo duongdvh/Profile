@@ -11,7 +11,7 @@ Website tĩnh giới thiệu Hải Dương (HACKATO), sinh viên IT tại UTH, h
 
 - **HTML5:** cấu trúc semantic, điều hướng theo section, metadata, alt text và thuộc tính ARIA.
 - **CSS:** custom properties/design tokens, Grid, Flexbox, responsive, gradient, transitions, hover/focus và keyframe animation.
-- **JavaScript thuần:** slideshow ảnh, chọn ngẫu nhiên và preload ảnh, nút trước/sau/tạm dừng, xoay tên, menu mobile, thanh tiến độ, nút lên đầu và IntersectionObserver.
+- **JavaScript thuần:** slideshow tự dò tệp bằng HEAD request, chỉ tải ảnh đang hiển thị, nút trước/sau/tạm dừng, xoay tên, menu mobile, thanh tiến độ và IntersectionObserver.
 - **Accessibility:** liên kết bỏ qua điều hướng, focus bàn phím rõ ràng và prefers-reduced-motion. Slideshow tự dừng khi người xem bật chế độ giảm chuyển động.
 - **GitHub Pages:** host website tĩnh từ nhánh main, không cần framework, backend hay bước build.
 
@@ -47,7 +47,7 @@ A static profile website for Hải Dương (HACKATO), an IT student at UTH, cove
 
 - **HTML5:** semantic structure, section navigation, metadata, image alt text, and ARIA attributes.
 - **CSS:** custom properties/design tokens, Grid, Flexbox, responsive layouts, gradients, transitions, hover/focus states, and keyframe animations.
-- **Vanilla JavaScript:** portrait slideshow, random selection and preloading, previous/next/pause controls, rotating identity, mobile menu, reading progress, back-to-top, and IntersectionObserver.
+- **Vanilla JavaScript:** slideshow auto-discovery with lightweight HEAD checks, load-on-display images, previous/next/pause controls, rotating identity, mobile menu, reading progress, back-to-top, and IntersectionObserver.
 - **Accessibility:** named controls, a skip-navigation link, visible keyboard focus, and prefers-reduced-motion. The slideshow pauses when reduced motion is enabled.
 - **GitHub Pages:** static hosting from the main branch with no framework, backend, or build step.
 
