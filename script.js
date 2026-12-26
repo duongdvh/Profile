@@ -5,6 +5,20 @@
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const identityRotators = [...document.querySelectorAll("[data-identity-rotation]")];
   const identityWords = ["HAI DUONG", "HACKATO"];
+  const aiWorkQuotes = ["Mình dùng AI để biến câu hỏi thành bước đi đầu tiên.","AI giúp mình thử nhanh; tư duy giúp mình chọn đúng hướng.","Từ một ý tưởng nhỏ, cùng AI dựng nên bản đầu tiên.","Mình không chỉ hỏi AI — mình cùng AI làm đến khi ra sản phẩm.","AI mở rộng khả năng; sự tò mò giữ mình tiến về phía trước.","Mỗi lần thử với AI là một cơ hội học thêm điều mới.","Mình biến việc khó thành từng bước rõ ràng cùng AI.","AI đồng hành từ phác thảo, xây dựng đến hoàn thiện."];
+  const aiQuote = document.getElementById("ai-quote");
+  if (aiQuote && !reducedMotion) {
+    let quoteIndex = 0;
+    window.setInterval(() => {
+      if (document.hidden) return;
+      quoteIndex = (quoteIndex + 1) % aiWorkQuotes.length;
+      aiQuote.classList.add("quote-changing");
+      window.setTimeout(() => {
+        aiQuote.textContent = aiWorkQuotes[quoteIndex];
+        aiQuote.classList.remove("quote-changing");
+      }, 180);
+    }, 4200);
+  }
   if (!reducedMotion && identityRotators.length) {
     let identityIndex = 0;
     window.setInterval(() => {
@@ -77,7 +91,7 @@
         if (updated || request !== activeRequest) return;
         updated = true;
         portrait.src = photoPaths[activePhoto];
-        caption.textContent = captions[activePhoto];
+        caption.textContent = "Khoảnh khắc " + String(activePhoto + 1).padStart(2, "0");
         portrait.classList.remove("swapping");
         try { sessionStorage.setItem("duong-profile-photo", String(activePhoto)); } catch (_) {}
       };
