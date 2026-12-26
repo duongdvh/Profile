@@ -26,6 +26,7 @@
       <nav id="site-nav" aria-label="Điều hướng chính">
         <a href="#about">Giới thiệu</a>
         <a href="#focus">Mối quan tâm</a>
+        <a href="#skills">Kỹ năng</a>
         <a href="#approach">Cách mình làm</a>
         <a href="#upcoming">Sắp tới</a>
         <a href="#future-features">Tính năng</a>
@@ -60,7 +61,7 @@
         <button class="portrait-card" type="button" aria-label="Chuyển sang ảnh chân dung tiếp theo">
           <img id="portrait" src="./images/picture.jpg" alt="Ảnh chân dung Hải Dương" width="560" height="700" fetchpriority="high">
         </button>
-        <div class="photo-label"><strong id="photo-caption">Một góc của Dương</strong><span>Ảnh đổi khi mở trang và tự luân phiên</span></div>
+        <div class="photo-label"><strong id="photo-caption">Khoảnh khắc 01</strong><span class="ai-quote" id="ai-quote" aria-live="polite">Mình dùng AI để biến câu hỏi thành bước đi đầu tiên.</span></div>
         <span class="float-tag">IDEA → AI → WEB</span>
         <div class="photo-controls" aria-label="Điều khiển ảnh chân dung">
           <button class="icon-button" id="prev-photo" type="button" aria-label="Ảnh trước" title="Ảnh trước">‹</button>
@@ -109,9 +110,23 @@
       </div>
     </section>
 
+    <section class="section reveal" id="skills">
+      <div class="section-head">
+        <div><div class="section-kicker">03 / Kỹ năng & công cụ</div><h2>Mình xây dựng bằng gì?</h2></div>
+        <p>Kỹ năng mình đang thực hành để biến ý tưởng thành trải nghiệm số hữu ích, với AI đồng hành trong từng chặng.</p>
+      </div>
+      <div class="skill-grid">
+        <article class="skill-card"><span class="skill-icon">⌘</span><div><h3>Phát triển web</h3><p>HTML · CSS · JavaScript · responsive UI</p></div><span class="skill-state">BUILD</span></article>
+        <article class="skill-card"><span class="skill-icon">⌁</span><div><h3>Công cụ & quy trình</h3><p>Node.js · Python · Git · GitHub</p></div><span class="skill-state">SHIP</span></article>
+        <article class="skill-card"><span class="skill-icon">✳</span><div><h3>Ứng dụng AI</h3><p>Prompting · Codex · Claude · AI-assisted workflow</p></div><span class="skill-state">AI × WORK</span></article>
+        <article class="skill-card"><span class="skill-icon">↗</span><div><h3>Tạo sản phẩm</h3><p>Làm rõ nhu cầu · thử nghiệm nhanh · cải tiến trải nghiệm</p></div><span class="skill-state">ITERATE</span></article>
+      </div>
+      <p class="skills-note"><span class="pulse-dot"></span> Mình cập nhật kỹ năng qua từng sản phẩm và dự án thực tế.</p>
+    </section>
+
     <section class="section reveal" id="approach">
       <div class="section-head">
-        <div><div class="section-kicker">03 / Cách mình làm</div><h2>Từ câu hỏi đến sản phẩm</h2></div>
+        <div><div class="section-kicker">04 / Cách mình làm</div><h2>Từ câu hỏi đến sản phẩm</h2></div>
         <p>Một nhịp làm việc đơn giản để giữ mục tiêu rõ ràng.</p>
       </div>
       <div class="steps">
@@ -123,7 +138,7 @@
 
     <section class="section reveal" id="upcoming">
       <div class="section-head">
-        <div><div class="section-kicker">04 / Sắp tới</div><h2>Những điều sẽ được cập nhật</h2></div>
+        <div><div class="section-kicker">05 / Sắp tới</div><h2>Những điều sẽ được cập nhật</h2></div>
         <p>Profile sẽ tiếp tục phát triển cùng các dự án và trải nghiệm mới của mình.</p>
       </div>
       <div class="card-grid">
@@ -135,7 +150,7 @@
 
     <section class="section reveal" id="future-features">
       <div class="section-head">
-        <div><div class="section-kicker">05 / Ý tưởng phát triển</div><h2>Tính năng hữu ích trong tương lai</h2></div>
+        <div><div class="section-kicker">06 / Ý tưởng phát triển</div><h2>Tính năng hữu ích trong tương lai</h2></div>
         <p>Một vài hướng nâng cấp mình có thể bổ sung khi dự án và nhu cầu phát triển.</p>
       </div>
       <div class="card-grid">
@@ -147,7 +162,7 @@
 
     <section class="section reveal" id="collaboration">
       <div class="section-head">
-        <div><div class="section-kicker">06 / Hợp tác</div><h2>Cùng bắt đầu từ một ý tưởng</h2></div>
+        <div><div class="section-kicker">07 / Hợp tác</div><h2>Cùng bắt đầu từ một ý tưởng</h2></div>
         <p>Mình mong được kết nối với những người quan tâm đến AI, website và việc chia sẻ kiến thức.</p>
       </div>
       <div class="collab-panel">
@@ -166,12 +181,26 @@
           <a class="button primary" href="https://t.me/hackatoo" target="_blank" rel="noopener noreferrer">Bắt đầu trò chuyện ↗</a>
         </div>
       </div>
+      <div class="partner-grid" aria-label="Trạng thái hợp tác">
+        <article class="partner-card partner-current">
+          <span class="partner-kicker"><i class="pulse-dot"></i> ĐANG ĐỒNG HÀNH</span>
+          <h3>AI trong quy trình làm việc</h3>
+          <p>Claude và Codex AI hỗ trợ mình nghiên cứu, lên ý tưởng, viết và rà soát sản phẩm. Mình định hướng, kiểm tra và chịu trách nhiệm với kết quả cuối.</p>
+          <div class="partner-tools"><span>Claude</span><span>Codex AI</span></div>
+        </article>
+        <article class="partner-card partner-open">
+          <span class="partner-kicker">✦ SẮP KẾT NỐI</span>
+          <h3>Đối tác tiếp theo có thể là bạn</h3>
+          <p>Mình luôn cởi mở với cá nhân hoặc đội nhóm muốn cùng thử nghiệm AI, xây web hay chia sẻ kỹ năng. Các đối tác mới sẽ được cập nhật tại đây.</p>
+          <a href="#contact">Mở lời hợp tác <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
     </section>
 
     <section class="section reveal" id="contact">
       <div class="contact-box">
         <div>
-          <div class="section-kicker">07 / Kết nối</div>
+          <div class="section-kicker">08 / Kết nối</div>
           <h2>Cùng trao đổi một ý tưởng nhé.</h2>
           <p>AI, web, đào tạo kỹ năng hoặc một dự án thú vị.</p>
           <div class="contact-links">
