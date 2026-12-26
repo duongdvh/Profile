@@ -10,8 +10,8 @@ Tài liệu tham khảo cho website của **Đào Văn Hải Dương · HACKATO*
 Website tĩnh giới thiệu Hải Dương (HACKATO), sinh viên IT tại UTH, hướng ứng dụng AI, phát triển web và hợp tác. **HAI DUONG** và **HACKATO** luân phiên ở đầu trang; biệt danh là **@hackato**. Telegram liên hệ: **@hackatoo**.
 
 - **HTML5:** cấu trúc semantic, điều hướng theo section, metadata, alt text và thuộc tính ARIA.
-- **CSS:** custom properties/design tokens, Grid, Flexbox, responsive, gradient, transitions, hover/focus và keyframe animation.
-- **JavaScript thuần:** slideshow tự dò tệp bằng HEAD request, chỉ tải ảnh đang hiển thị, nút trước/sau/tạm dừng, xoay tên, menu mobile, thanh tiến độ và IntersectionObserver.
+- **CSS:** custom properties/design tokens, Grid, Flexbox, responsive, gradient, transitions, hover/focus, skill cards, partner cards, contact highlight và keyframe animation.
+- **JavaScript thuần:** slideshow tự dò tệp bằng HEAD request, chỉ tải ảnh đang hiển thị, nút trước/sau/tạm dừng, 8 câu về cách làm việc cùng AI luân phiên, xoay tên, menu mobile, thanh tiến độ và IntersectionObserver.
 - **Accessibility:** liên kết bỏ qua điều hướng, focus bàn phím rõ ràng và prefers-reduced-motion. Slideshow tự dừng khi người xem bật chế độ giảm chuyển động.
 - **GitHub Pages:** host website tĩnh từ nhánh main, không cần framework, backend hay bước build.
 
@@ -46,8 +46,8 @@ Website tĩnh giới thiệu Hải Dương (HACKATO), sinh viên IT tại UTH, h
 A static profile website for Hải Dương (HACKATO), an IT student at UTH, covering applied AI, web development, and collaboration. **HAI DUONG** and **HACKATO** rotate in the opening area. His nickname is **@hackato**; Telegram contact is **@hackatoo**.
 
 - **HTML5:** semantic structure, section navigation, metadata, image alt text, and ARIA attributes.
-- **CSS:** custom properties/design tokens, Grid, Flexbox, responsive layouts, gradients, transitions, hover/focus states, and keyframe animations.
-- **Vanilla JavaScript:** slideshow auto-discovery with lightweight HEAD checks, load-on-display images, previous/next/pause controls, rotating identity, mobile menu, reading progress, back-to-top, and IntersectionObserver.
+- **CSS:** custom properties/design tokens, Grid, Flexbox, responsive layouts, gradients, transitions, hover/focus states, skill and partner cards, contact highlight, and keyframe animations.
+- **Vanilla JavaScript:** slideshow auto-discovery with lightweight HEAD checks, load-on-display images, previous/next/pause controls, eight rotating AI-work quotes, rotating identity, mobile menu, reading progress, back-to-top, and IntersectionObserver.
 - **Accessibility:** named controls, a skip-navigation link, visible keyboard focus, and prefers-reduced-motion. The slideshow pauses when reduced motion is enabled.
 - **GitHub Pages:** static hosting from the main branch with no framework, backend, or build step.
 
