@@ -1,4 +1,4 @@
-(() => {
+(async () => {
   "use strict";
   document.documentElement.classList.add("js-ready");
 
@@ -15,8 +15,18 @@
     });
   }, 2300);
 
-  const photoPaths = ["./duong.jpg", "./duong1.jpg", "./duong2.jpg"];
-  const captions = ["Khoảnh khắc 01", "Khoảnh khắc 02", "Khoảnh khắc 03"];
+  const photoPaths = await Promise.all(
+    Array.from({ length: 51 }, (_, index) => new Promise(resolve => {
+      const filename = index === 0 ? "picture.jpg" : "picture" + index + ".jpg";
+      const path = "./images/" + filename;
+      const image = new Image();
+      image.onload = () => resolve(path);
+      image.onerror = () => resolve(null);
+      image.src = path;
+    }))
+  ).then(paths => paths.filter(Boolean));
+  if (!photoPaths.length) photoPaths.push("./images/picture.jpg");
+  const captions = photoPaths.map((_, index) => "Khoảnh khắc " + String(index + 1).padStart(2, "0"));
   const portrait = document.getElementById("portrait");
   const caption = document.getElementById("photo-caption");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
