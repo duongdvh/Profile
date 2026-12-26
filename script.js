@@ -2,6 +2,19 @@
   "use strict";
   document.documentElement.classList.add("js-ready");
 
+  const identityRotators = [...document.querySelectorAll("[data-identity-rotation]")];
+  const identityWords = ["HAI DUONG", "HACKATO"];
+  let identityIndex = 0;
+  window.setInterval(() => {
+    identityIndex = (identityIndex + 1) % identityWords.length;
+    identityRotators.forEach(element => {
+      element.classList.remove("is-changing");
+      void element.offsetWidth;
+      element.textContent = identityWords[identityIndex];
+      element.classList.add("is-changing");
+    });
+  }, 2300);
+
   const photoPaths = ["./duong.jpg", "./duong1.jpg", "./duong2.jpg"];
   const captions = ["Khoảnh khắc 01", "Khoảnh khắc 02", "Khoảnh khắc 03"];
   const portrait = document.getElementById("portrait");
