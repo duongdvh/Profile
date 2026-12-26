@@ -17,7 +17,7 @@
         aiQuote.textContent = aiWorkQuotes[quoteIndex];
         aiQuote.classList.remove("quote-changing");
       }, 180);
-    }, 4200);
+    }, 5000);
   }
   if (!reducedMotion && identityRotators.length) {
     let identityIndex = 0;
