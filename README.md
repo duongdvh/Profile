@@ -21,15 +21,15 @@ Website tĩnh giới thiệu Hải Dương (HACKATO), sinh viên IT tại UTH, h
 |---|---|
 | <code>index.html</code> | Nội dung, section, metadata và liên kết |
 | <code>style.css</code> | Giao diện, responsive và animation |
-| <code>script.js</code> | Slideshow, menu, hiệu ứng cuộn và tên luân phiên |
-| <code>duong.jpg</code>, <code>duong1.jpg</code>, <code>duong2.jpg</code> | Ảnh chân dung |
+| <code>script.js</code> | Slideshow tự dò ảnh, menu, hiệu ứng cuộn và tên luân phiên |
+| <code>images/picture.jpg</code>, <code>images/picture1.jpg</code>, <code>images/picture3.jpg</code> (có thể thêm picture2, picture4...) | Ảnh chân dung |
 | <code>.nojekyll</code> | Phục vụ website tĩnh trên GitHub Pages |
 
 ## Tùy chỉnh và sử dụng
 
 1. Sửa nội dung, liên kết và thông tin trong <code>index.html</code>. Biệt danh @hackato khác Telegram @hackatoo.
 2. Đổi tên trong mảng <code>identityWords</code> của <code>script.js</code>; giữ thuộc tính <code>data-identity-rotation</code> đồng bộ ở logo và banner.
-3. Thay ảnh hoặc cập nhật <code>photoPaths</code> và <code>captions</code> trong <code>script.js</code>.
+3. Tải ảnh JPG vào thư mục <code>images/</code> với tên <code>picture.jpg</code>, <code>picture1.jpg</code>, <code>picture2.jpg</code>... Slideshow tự dò tới số 50, bỏ qua số còn thiếu và xếp ảnh tìm được theo thứ tự; không cần sửa danh sách trong JavaScript.
 4. Đổi màu tại đầu <code>style.css</code>. Thời gian slideshow đặt bằng 5200 mili giây; breakpoint điện thoại là 800px.
 5. Mở <code>index.html</code> hoặc dùng VS Code Live Server. Để xuất bản bản sao, fork/clone repo, thay nội dung và ảnh, rồi vào **Settings → Pages → Deploy from a branch**, chọn **main** và **/(root)**.
 
@@ -57,15 +57,15 @@ A static profile website for Hải Dương (HACKATO), an IT student at UTH, cove
 |---|---|
 | <code>index.html</code> | Content, sections, metadata, and links |
 | <code>style.css</code> | Visual design, responsive rules, and animations |
-| <code>script.js</code> | Slideshow, menu, scroll effects, and rotating identity |
-| <code>duong.jpg</code>, <code>duong1.jpg</code>, <code>duong2.jpg</code> | Portrait photos |
+| <code>script.js</code> | Auto-discovered slideshow, menu, scroll effects, and rotating identity |
+| <code>images/picture.jpg</code>, <code>images/picture1.jpg</code>, <code>images/picture3.jpg</code> (add picture2, picture4...) | Portrait photos |
 | <code>.nojekyll</code> | Serves the static site through GitHub Pages |
 
 ## Customize and publish
 
 1. Edit profile copy, links, and details in <code>index.html</code>. The nickname @hackato is separate from Telegram @hackatoo.
 2. Change <code>identityWords</code> in <code>script.js</code>; keep both <code>data-identity-rotation</code> attributes in sync.
-3. Replace photos or update <code>photoPaths</code> and <code>captions</code> in <code>script.js</code>.
+3. Add JPG files to <code>images/</code> as <code>picture.jpg</code>, <code>picture1.jpg</code>, <code>picture2.jpg</code>, and so on. The slideshow scans through number 50, skips missing numbers, and loads found images in order; no JavaScript list edit is needed.
 4. Edit colors at the top of <code>style.css</code>. The slideshow delay is 5200 milliseconds and the mobile breakpoint is 800px.
 5. Preview <code>index.html</code> directly or with VS Code Live Server. To publish a copy, fork/clone the repository, replace its content and photos, then open **Settings → Pages → Deploy from a branch**, select **main** and **/(root)**.
 
