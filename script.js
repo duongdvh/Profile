@@ -2,88 +2,124 @@
   "use strict";
   document.documentElement.classList.add("js-ready");
 
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const identityRotators = [...document.querySelectorAll("[data-identity-rotation]")];
   const identityWords = ["HAI DUONG", "HACKATO"];
-  let identityIndex = 0;
-  window.setInterval(() => {
-    identityIndex = (identityIndex + 1) % identityWords.length;
-    identityRotators.forEach(element => {
-      element.classList.remove("is-changing");
-      void element.offsetWidth;
-      element.textContent = identityWords[identityIndex];
-      element.classList.add("is-changing");
-    });
-  }, 2300);
+  if (!reducedMotion && identityRotators.length) {
+    let identityIndex = 0;
+    window.setInterval(() => {
+      if (document.hidden) return;
+      identityIndex = (identityIndex + 1) % identityWords.length;
+      identityRotators.forEach(element => {
+        element.classList.remove("is-changing");
+        void element.offsetWidth;
+        element.textContent = identityWords[identityIndex];
+        element.classList.add("is-changing");
+      });
+    }, 2600);
+  }
 
-  const photoPaths = await Promise.all(
-    Array.from({ length: 51 }, (_, index) => new Promise(resolve => {
-      const filename = index === 0 ? "picture.jpg" : "picture" + index + ".jpg";
-      const path = "./images/" + filename;
+  async function discoverPhotoPaths() {
+    const maxNumber = 50;
+    const batchSize = 6;
+    const missingLimit = 6;
+    const found = [];
+    let consecutiveMissing = 0;
+
+    for (let first = 0; first <= maxNumber && consecutiveMissing < missingLimit; first += batchSize) {
+      const indexes = Array.from({ length: Math.min(batchSize, maxNumber - first + 1) }, (_, offset) => first + offset);
+      const paths = await Promise.all(indexes.map(index => new Promise(resolve => {
+        const filename = index === 0 ? "picture.jpg" : "picture" + index + ".jpg";
+        const path = "./images/" + filename;
+        const image = new Image();
+        image.onload = () => resolve(path);
+        image.onerror = () => resolve(null);
+        image.src = path;
+      })));
+
+      for (const path of paths) {
+        if (path) {
+          found.push(path);
+          consecutiveMissing = 0;
+        } else {
+          consecutiveMissing += 1;
+          if (consecutiveMissing >= missingLimit) break;
+        }
+      }
+    }
+    return found;
+  }
+
+  async function setupPhotoCarousel() {
+    const photoPaths = await discoverPhotoPaths();
+    if (!photoPaths.length) photoPaths.push("./images/picture.jpg");
+    const captions = photoPaths.map((_, index) => "Khoảnh khắc " + String(index + 1).padStart(2, "0"));
+    const portrait = document.getElementById("portrait");
+    const caption = document.getElementById("photo-caption");
+    let previous = null;
+    try {
+      const stored = sessionStorage.getItem("duong-profile-photo");
+      if (stored !== null) previous = Number(stored);
+    } catch (_) {}
+
+    const choices = photoPaths.map((_, index) => index).filter(index => index !== previous);
+    let activePhoto = choices[Math.floor(Math.random() * choices.length)];
+    let activeRequest = 0;
+
+    function showPhoto(index, animate = true) {
+      activePhoto = (index + photoPaths.length) % photoPaths.length;
+      const request = ++activeRequest;
       const image = new Image();
-      image.onload = () => resolve(path);
-      image.onerror = () => resolve(null);
-      image.src = path;
-    }))
-  ).then(paths => paths.filter(Boolean));
-  if (!photoPaths.length) photoPaths.push("./images/picture.jpg");
-  const captions = photoPaths.map((_, index) => "Khoảnh khắc " + String(index + 1).padStart(2, "0"));
-  const portrait = document.getElementById("portrait");
-  const caption = document.getElementById("photo-caption");
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let previous = null;
-  try {
-    const stored = sessionStorage.getItem("duong-profile-photo");
-    if (stored !== null) previous = Number(stored);
-  } catch (_) {}
+      let updated = false;
+      const update = () => {
+        if (updated || request !== activeRequest) return;
+        updated = true;
+        portrait.src = photoPaths[activePhoto];
+        caption.textContent = captions[activePhoto];
+        portrait.classList.remove("swapping");
+        try { sessionStorage.setItem("duong-profile-photo", String(activePhoto)); } catch (_) {}
+      };
+      if (animate && !reducedMotion) portrait.classList.add("swapping");
+      image.onload = update;
+      image.onerror = () => {
+        if (request === activeRequest) {
+          portrait.classList.remove("swapping");
+          caption.textContent = "Ảnh chưa tải được";
+        }
+      };
+      image.src = photoPaths[activePhoto];
+      if (image.complete && image.naturalWidth > 0) update();
+    }
 
-  const choices = photoPaths.map((_, index) => index).filter(index => index !== previous);
-  let activePhoto = choices[Math.floor(Math.random() * choices.length)];
-  const preloaded = photoPaths.map(path => {
-    const image = new Image();
-    image.src = path;
-    return image;
-  });
+    showPhoto(activePhoto, false);
+    document.getElementById("next-photo").addEventListener("click", () => showPhoto(activePhoto + 1));
+    document.getElementById("prev-photo").addEventListener("click", () => showPhoto(activePhoto - 1));
+    portrait.closest(".portrait-card").addEventListener("click", () => showPhoto(activePhoto + 1));
 
-  function showPhoto(index, animate = true) {
-    activePhoto = (index + photoPaths.length) % photoPaths.length;
-    const update = () => {
-      portrait.src = photoPaths[activePhoto];
-      caption.textContent = captions[activePhoto];
-      portrait.classList.remove("swapping");
-      try { sessionStorage.setItem("duong-profile-photo", String(activePhoto)); } catch (_) {}
-    };
-    if (animate && !reducedMotion) {
-      portrait.classList.add("swapping");
-      window.setTimeout(update, 180);
-    } else update();
-  }
-  showPhoto(activePhoto, false);
-
-  document.getElementById("next-photo").addEventListener("click", () => showPhoto(activePhoto + 1));
-  document.getElementById("prev-photo").addEventListener("click", () => showPhoto(activePhoto - 1));
-  portrait.closest(".portrait-card").addEventListener("click", () => showPhoto(activePhoto + 1));
-
-  const pauseButton = document.getElementById("pause-photos");
-  let paused = reducedMotion;
-  let photoTimer = null;
-  function updatePauseButton() {
-    pauseButton.setAttribute("aria-pressed", String(paused));
-    pauseButton.textContent = paused ? "▶" : "Ⅱ";
-    pauseButton.setAttribute("aria-label", paused ? "Tiếp tục tự chuyển ảnh" : "Tạm dừng tự chuyển ảnh");
-    pauseButton.title = paused ? "Tiếp tục tự chuyển ảnh" : "Tạm dừng tự chuyển ảnh";
-  }
-  function startCarousel() {
-    if (photoTimer) window.clearInterval(photoTimer);
-    if (!paused && !document.hidden) photoTimer = window.setInterval(() => showPhoto(activePhoto + 1), 5200);
-  }
-  updatePauseButton();
-  startCarousel();
-  pauseButton.addEventListener("click", () => {
-    paused = !paused;
+    const pauseButton = document.getElementById("pause-photos");
+    let paused = reducedMotion;
+    let photoTimer = null;
+    function updatePauseButton() {
+      pauseButton.setAttribute("aria-pressed", String(paused));
+      pauseButton.textContent = paused ? "▶" : "Ⅱ";
+      pauseButton.setAttribute("aria-label", paused ? "Tiếp tục tự chuyển ảnh" : "Tạm dừng tự chuyển ảnh");
+      pauseButton.title = paused ? "Tiếp tục tự chuyển ảnh" : "Tạm dừng tự chuyển ảnh";
+    }
+    function startCarousel() {
+      if (photoTimer) window.clearInterval(photoTimer);
+      if (!paused && !document.hidden) photoTimer = window.setInterval(() => showPhoto(activePhoto + 1), 5200);
+    }
     updatePauseButton();
     startCarousel();
-  });
-  document.addEventListener("visibilitychange", startCarousel);
+    pauseButton.addEventListener("click", () => {
+      paused = !paused;
+      updatePauseButton();
+      startCarousel();
+    });
+    document.addEventListener("visibilitychange", startCarousel);
+  }
+
+  setupPhotoCarousel();
 
   const menuButton = document.getElementById("menu-toggle");
   const nav = document.getElementById("site-nav");
@@ -95,6 +131,13 @@
     nav.classList.remove("open");
     menuButton.setAttribute("aria-expanded", "false");
   }));
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && nav.classList.contains("open")) {
+      nav.classList.remove("open");
+      menuButton.setAttribute("aria-expanded", "false");
+      menuButton.focus();
+    }
+  });
 
   const progress = document.getElementById("scroll-progress");
   const backTop = document.getElementById("back-top");
