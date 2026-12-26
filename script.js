@@ -28,14 +28,16 @@
 
     for (let first = 0; first <= maxNumber && consecutiveMissing < missingLimit; first += batchSize) {
       const indexes = Array.from({ length: Math.min(batchSize, maxNumber - first + 1) }, (_, offset) => first + offset);
-      const paths = await Promise.all(indexes.map(index => new Promise(resolve => {
+      const paths = await Promise.all(indexes.map(async index => {
         const filename = index === 0 ? "picture.jpg" : "picture" + index + ".jpg";
         const path = "./images/" + filename;
-        const image = new Image();
-        image.onload = () => resolve(path);
-        image.onerror = () => resolve(null);
-        image.src = path;
-      })));
+        try {
+          const response = await fetch(path, { method: "HEAD", cache: "force-cache" });
+          return response.ok ? path : null;
+        } catch (_) {
+          return null;
+        }
+      }));
 
       for (const path of paths) {
         if (path) {
