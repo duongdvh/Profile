@@ -29,7 +29,10 @@ body::before, body::after {
 body::before { top: -17vw; left: -14vw; background: #42e7a1; animation: glow-drift 17s ease-in-out infinite alternate; }
 body::after { right: -15vw; bottom: -22vw; background: #438fff; animation: glow-drift 19s ease-in-out infinite alternate-reverse; }
 a { color: inherit; }
+.skip-link { position: fixed; top: 10px; left: 10px; z-index: 30; transform: translateY(-160%); border: 1px solid var(--mint); border-radius: 10px; padding: 9px 13px; background: var(--surface); color: var(--text); text-decoration: none; transition: transform .2s; }
+.skip-link:focus { transform: translateY(0); }
 button { font: inherit; }
+:where(a, button, [tabindex]):focus-visible { outline: 3px solid var(--lime); outline-offset: 4px; }
 .wrap { width: min(1120px, calc(100% - 42px)); margin-inline: auto; }
 .scroll-progress { position: fixed; inset: 0 auto auto 0; z-index: 20; width: 100%; height: 3px; transform: scaleX(0); transform-origin: left; background: linear-gradient(90deg, var(--mint), var(--lime), var(--blue)); }
 .site-header { position: sticky; top: 0; z-index: 10; border-bottom: 1px solid #ffffff12; background: #07110fd9; backdrop-filter: blur(16px); }
