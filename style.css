@@ -36,6 +36,14 @@ button { font: inherit; }
 .header-inner { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 22px; padding: 15px 0; }
 .brand { text-decoration: none; font-weight: 850; letter-spacing: .11em; font-size: .88rem; white-space: nowrap; }
 .brand b { color: var(--mint); }
+.identity-rotator { display: inline-block; color: var(--mint); transition: color .25s, filter .25s; }
+.identity-rotator.is-changing { animation: identity-swap .48s cubic-bezier(.2,.8,.2,1); }
+.identity-banner { display: inline-flex; align-items: center; gap: 12px; margin: 0 0 13px; border: 1px solid #73f5c54a; border-radius: 14px; padding: 8px 13px; background: linear-gradient(100deg, #73f5c515, #8cb4ff10); box-shadow: 0 8px 30px #0002; }
+.identity-caption { color: var(--muted); font-size: .66rem; font-weight: 850; letter-spacing: .14em; }
+.identity-hero { min-width: 7.7ch; font-size: .94rem; font-weight: 900; letter-spacing: .08em; }
+.identity-handle { border-left: 1px solid #ffffff24; padding-left: 12px; color: var(--lime); font-size: .8rem; font-weight: 760; }
+.contact-alias { color: var(--muted); }
+.contact-alias strong { color: var(--mint); }
 nav { display: flex; align-items: center; gap: 22px; }
 nav a { color: var(--muted); font-size: .91rem; text-decoration: none; transition: color .2s; }
 nav a:hover, nav a[aria-current="location"] { color: var(--mint); }
@@ -117,6 +125,7 @@ html.js-ready .reveal.visible { opacity: 1; transform: translateY(0); }
 .back-top { position: fixed; right: 20px; bottom: 20px; z-index: 8; width: 44px; height: 44px; border: 1px solid #73f5c54a; border-radius: 50%; background: #0e1d19eF; color: var(--mint); opacity: 0; pointer-events: none; transform: translateY(9px); transition: opacity .2s, transform .2s; cursor: pointer; }
 .back-top.visible { opacity: 1; pointer-events: auto; transform: translateY(0); }
 footer { display: flex; justify-content: space-between; gap: 18px; margin-top: 70px; border-top: 1px solid #ffffff14; padding: 24px 0 32px; color: #91a89c; font-size: .85rem; }
+@keyframes identity-swap { 0% { opacity: .25; transform: translateY(7px) scale(.97); filter: blur(3px); } 100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); } }
 @keyframes rise { from { opacity: 0; transform: translateY(19px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes orbit { to { transform: rotate(360deg); } }
 @keyframes card-float { 0%, 100% { transform: translateY(0) rotate(2deg); } 50% { transform: translateY(-8px) rotate(-1deg); } }
@@ -140,6 +149,10 @@ footer { display: flex; justify-content: space-between; gap: 18px; margin-top: 7
   .portrait-card { width: 218px; }
   .portrait-halo { width: 258px; }
   .hero-copy { grid-row: 2; }
+  .identity-banner { gap: 8px; padding: 7px 10px; }
+  .identity-caption { font-size: .59rem; }
+  .identity-hero { font-size: .82rem; }
+  .identity-handle { padding-left: 8px; font-size: .72rem; }
   .hero h1 { font-size: clamp(3.2rem, 15vw, 5.3rem); }
   .section { margin-top: 67px; }
   .section-head { align-items: flex-start; flex-direction: column; }
