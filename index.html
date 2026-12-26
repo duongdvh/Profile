@@ -1,54 +1,27 @@
 <!doctype html>
 <html lang="vi">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#10151d">
-  <meta name="description" content="Đào Văn Hải Dương — sinh viên IT tại UTH, ứng dụng AI để tạo website và đào tạo kỹ năng sử dụng AI.">
-  <title>Đào Văn Hải Dương — AI & Web</title>
-  <style>
-    :root{color-scheme:dark;--bg:#10151d;--panel:#171f2a;--line:#293545;--text:#edf3fa;--muted:#a6b2c1;--accent:#7de0bd;--blue:#91b9ff}
-    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 77% 5%,#1d3442 0,transparent 34%),var(--bg);color:var(--text);font:16px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
-    a{color:inherit}.wrap{width:min(1020px,calc(100% - 36px));margin:auto}header{display:flex;align-items:center;justify-content:space-between;padding:25px 0;border-bottom:1px solid var(--line)}.brand{font-weight:750;letter-spacing:.02em}.brand span{color:var(--accent)}nav{display:flex;gap:23px}nav a{text-decoration:none;color:var(--muted);font-size:.94rem}nav a:hover{color:var(--text)}
-    main{padding:74px 0 55px}.hero{display:grid;grid-template-columns:1fr 250px;gap:45px;align-items:center}.eyebrow{color:var(--accent);font-size:.9rem;font-weight:650;letter-spacing:.08em;text-transform:uppercase}.hero h1{font-size:clamp(2.7rem,7vw,5.2rem);line-height:1.03;letter-spacing:-.055em;margin:12px 0 17px}.intro{max-width:670px;color:#c1cbd7;font-size:1.16rem}.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:27px}.button{display:inline-flex;padding:10px 16px;border-radius:11px;text-decoration:none;font-weight:650;border:1px solid var(--line);background:var(--panel)}.button.primary{background:var(--accent);border-color:var(--accent);color:#10211d}.avatar{width:218px;aspect-ratio:1;border-radius:28% 28% 28% 12%;object-fit:cover;box-shadow:0 24px 70px #0005;transform:rotate(3deg);border:1px solid #ffffff22}
-    .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:27px}.chip{border:1px solid var(--line);background:#151d27;border-radius:999px;padding:5px 12px;color:#c7d1dd;font-size:.9rem}.section{margin-top:76px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:20px}.section h2{margin:0;font-size:1.65rem;letter-spacing:-.025em}.section-head p{margin:0;color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.card{border:1px solid var(--line);background:linear-gradient(145deg,#19232e,#141b24);border-radius:17px;padding:22px}.card h3{margin:0 0 7px;font-size:1.08rem}.card p{color:var(--muted);margin:0}.tagrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.tag{font-size:.82rem;color:#c9d6e5;background:#222d3a;border-radius:7px;padding:3px 9px}.about{max-width:790px;color:#c1cbd7}.contact{display:flex;gap:15px;flex-wrap:wrap}.contact a{color:var(--blue);text-underline-offset:4px}footer{padding:27px 0 35px;border-top:1px solid var(--line);color:#8e9aaa;font-size:.9rem}
-    @media(max-width:680px){header{align-items:flex-start;gap:16px;flex-direction:column}nav{gap:17px;flex-wrap:wrap}.hero{grid-template-columns:1fr;gap:28px}.avatar{grid-row:1;width:112px}.grid{grid-template-columns:1fr}.section{margin-top:55px}main{padding-top:50px}.section-head{align-items:flex-start;flex-direction:column}}
-  </style>
-</head>
-<body>
-  <div class="wrap">
-    <header>
-      <div class="brand">HAI DUONG<span>.</span></div>
-      <nav aria-label="Điều hướng"><a href="#about">Giới thiệu</a><a href="#focus">Mình làm gì</a><a href="#contact">Liên hệ</a></nav>
-    </header>
-    <main>
-      <section class="hero" aria-labelledby="title">
-        <div>
-          <div class="eyebrow">Sinh viên IT tại UTH · AI & Web</div>
-          <h1 id="title">Đào Văn<br>Hải Dương<span style="color:var(--accent)">.</span></h1>
-          <p class="intro">Mình ứng dụng AI để biến ý tưởng thành website, đồng thời đào tạo kỹ năng sử dụng AI theo cách dễ hiểu và thực tế — để nhiều người có thể tự tin bắt đầu tạo ra điều hữu ích.</p>
-          <div class="actions"><a class="button primary" href="https://github.com/duongdvh" target="_blank" rel="noopener noreferrer">Xem GitHub</a><a class="button" href="#contact">Kết nối với mình</a></div>
-          <div class="meta"><span class="chip">Công nghệ thông tin · UTH</span><span class="chip">AI ứng dụng</span><span class="chip">Phát triển web</span></div>
-        </div>
-        <img class="avatar" src="./trickgilr.jpg" alt="Ảnh đại diện của Hải Dương">
-      </section>
-      <section class="section" id="about">
-        <div class="section-head"><h2>Xin chào, mình là Dương</h2><p>Học công nghệ, làm sản phẩm, chia sẻ điều hữu ích.</p></div>
-        <p class="about">Mình là sinh viên ngành Công nghệ thông tin tại Trường Đại học Giao thông vận tải TP. Hồ Chí Minh (UTH). Điều mình quan tâm là cách đưa AI vào những việc cụ thể: hỗ trợ quá trình tạo website, mở rộng khả năng sáng tạo và giúp mọi người làm việc hiệu quả hơn. Bên cạnh việc tự thực hành, mình còn đào tạo và hướng dẫn kỹ năng sử dụng AI để kiến thức này trở nên gần gũi, dễ áp dụng.</p>
-      </section>
-      <section class="section" id="focus">
-        <div class="section-head"><h2>Mình đang tập trung vào</h2><p>Những điều mình học và chia sẻ mỗi ngày.</p></div>
-        <div class="grid">
-          <article class="card"><h3>Tạo website với AI</h3><p>Thử nghiệm cách đi từ một ý tưởng ban đầu đến website rõ ràng, hữu ích và có thể sử dụng.</p><div class="tagrow"><span class="tag">AI ứng dụng</span><span class="tag">Phát triển web</span></div></article>
-          <article class="card"><h3>Đào tạo kỹ năng sử dụng AI</h3><p>Giúp người học biết cách đặt yêu cầu, chọn cách dùng phù hợp và đưa AI vào học tập hoặc công việc.</p><div class="tagrow"><span class="tag">Đào tạo</span><span class="tag">Chia sẻ kiến thức</span></div></article>
-        </div>
-      </section>
-      <section class="section" id="contact">
-        <div class="section-head"><h2>Kết nối</h2><p>Dù là trao đổi về AI, web hay một ý tưởng mới.</p></div>
-        <div class="contact"><a href="https://github.com/duongdvh" target="_blank" rel="noopener noreferrer">GitHub · @duongdvh</a><a href="https://t.me/hackatoo" target="_blank" rel="noopener noreferrer">Telegram · @hackatoo</a><a href="mailto:duongdvh.py@gmail.com">Email · duongdvh.py@gmail.com</a></div>
-      </section>
-    </main>
-    <footer>© 2026 Đào Văn Hải Dương · Sinh viên Công nghệ thông tin tại UTH</footer>
-  </div>
-</body>
-</html>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#10151d">
+<meta name="description" content="Đào Văn Hải Dương — sinh viên IT tại UTH, ứng dụng AI để tạo website và đào tạo kỹ năng sử dụng AI."><title>Đào Văn Hải Dương — AI & Web</title>
+<style>
+:root{color-scheme:dark;--bg:#10151d;--panel:#171f2a;--line:#293545;--text:#edf3fa;--muted:#a6b2c1;--accent:#7de0bd;--blue:#91b9ff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 76% 6%,#1d3442 0,transparent 34%),radial-gradient(ellipse at 14% 78%,#18302a 0,transparent 27%),var(--bg);background-size:140% 140%;color:var(--text);font:16px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;animation:ambient 18s ease-in-out infinite alternate}
+a{color:inherit}.wrap{width:min(1020px,calc(100% - 36px));margin:auto}header{display:flex;align-items:center;justify-content:space-between;padding:25px 0;border-bottom:1px solid var(--line);animation:enter .6s both}.brand{font-weight:750;letter-spacing:.02em}.brand span{color:var(--accent)}nav{display:flex;gap:23px}nav a{text-decoration:none;color:var(--muted);font-size:.94rem;transition:color .2s}nav a:hover{color:var(--accent)}
+main{padding:74px 0 55px}.hero{display:grid;grid-template-columns:1fr 250px;gap:45px;align-items:center}.hero-copy{animation:enter .8s .08s both}.eyebrow{color:var(--accent);font-size:.9rem;font-weight:650;letter-spacing:.08em;text-transform:uppercase}.hero h1{font-size:clamp(2.7rem,7vw,5.2rem);line-height:1.03;letter-spacing:-.055em;margin:12px 0 17px}.accent{display:inline-block;color:var(--accent);animation:blink 2.2s ease-in-out infinite}.intro{max-width:670px;color:#c1cbd7;font-size:1.16rem}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:27px}.button{display:inline-flex;padding:10px 16px;border-radius:11px;text-decoration:none;font-weight:650;border:1px solid var(--line);background:var(--panel);transition:transform .2s,border-color .2s}.button:hover{transform:translateY(-3px);border-color:var(--accent)}.button.primary{background:var(--accent);border-color:var(--accent);color:#10211d}.button.primary:hover{background:#9bebd0}
+.portrait-wrap{position:relative;width:218px;aspect-ratio:1;display:grid;place-items:center;animation:portrait-in .9s .15s both}.portrait-wrap:before{content:"";position:absolute;inset:-12px;border:1px solid #7de0bd55;border-radius:32% 30% 32% 16%;animation:orbit 12s linear infinite}.portrait-wrap:after{content:"";position:absolute;width:10px;height:10px;right:-4px;top:28px;background:var(--accent);border-radius:50%;box-shadow:0 0 18px var(--accent);animation:blink 2s ease-in-out infinite}.avatar{width:100%;height:100%;border-radius:28% 28% 28% 12%;object-fit:cover;box-shadow:0 24px 70px #0005;transform:rotate(3deg);border:1px solid #ffffff22;animation:float 5s ease-in-out 1s infinite}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:27px}.chip{border:1px solid var(--line);background:#151d27;border-radius:999px;padding:5px 12px;color:#c7d1dd;font-size:.9rem;transition:border-color .2s,transform .2s}.chip:hover{border-color:var(--accent);transform:translateY(-2px)}
+.section{margin-top:76px;animation:enter .7s both}.section:nth-of-type(2){animation-delay:.12s}.section:nth-of-type(3){animation-delay:.22s}.section:nth-of-type(4){animation-delay:.32s}.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:20px}.section h2{margin:0;font-size:1.65rem;letter-spacing:-.025em}.section-head p{margin:0;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.card{position:relative;overflow:hidden;border:1px solid var(--line);background:linear-gradient(145deg,#19232e,#141b24);border-radius:17px;padding:22px;transition:transform .25s,border-color .25s,box-shadow .25s}.card:before{content:"";position:absolute;inset:0 auto auto 0;width:100%;height:2px;background:linear-gradient(90deg,transparent,var(--accent),transparent);transform:translateX(-100%);transition:transform .45s}.card:hover{transform:translateY(-5px);border-color:#466254;box-shadow:0 18px 40px #0003}.card:hover:before{transform:translateX(0)}.card h3{margin:0 0 7px;font-size:1.08rem}.card p{color:var(--muted);margin:0}.tagrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.tag{font-size:.82rem;color:#c9d6e5;background:#222d3a;border-radius:7px;padding:3px 9px}.about{max-width:790px;color:#c1cbd7}
+.contact{display:flex;gap:15px;flex-wrap:wrap}.contact a{color:var(--blue);text-underline-offset:4px;transition:color .2s}.contact a:hover{color:var(--accent)}footer{padding:27px 0 35px;border-top:1px solid var(--line);color:#8e9aaa;font-size:.9rem}
+@keyframes enter{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}@keyframes portrait-in{from{opacity:0;transform:translateY(20px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}@keyframes float{0%,100%{transform:translateY(0) rotate(3deg)}50%{transform:translateY(-9px) rotate(1deg)}}@keyframes orbit{to{transform:rotate(360deg)}}@keyframes blink{0%,100%{opacity:.65}50%{opacity:1}}@keyframes ambient{from{background-position:0 0,100% 100%}to{background-position:100% 40%,0 60%}}
+@media(max-width:680px){header{align-items:flex-start;gap:16px;flex-direction:column}nav{gap:17px;flex-wrap:wrap}.hero{grid-template-columns:1fr;gap:28px}.portrait-wrap{grid-row:1;width:112px}.grid{grid-template-columns:1fr}.section{margin-top:55px}main{padding-top:50px}.section-head{align-items:flex-start;flex-direction:column}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style></head>
+<body><div class="wrap">
+<header><div class="brand">HAI DUONG<span>.</span></div><nav aria-label="Điều hướng"><a href="#about">Giới thiệu</a><a href="#focus">Mình làm gì</a><a href="#contact">Liên hệ</a></nav></header>
+<main><section class="hero" aria-labelledby="title"><div class="hero-copy"><div class="eyebrow">Sinh viên IT tại UTH · AI & Web</div><h1 id="title">Đào Văn<br>Hải Dương<span class="accent">.</span></h1><p class="intro">Mình ứng dụng AI để biến ý tưởng thành website, đồng thời đào tạo kỹ năng sử dụng AI theo cách dễ hiểu và thực tế — để nhiều người có thể tự tin bắt đầu tạo ra điều hữu ích.</p><div class="actions"><a class="button primary" href="https://github.com/duongdvh" target="_blank" rel="noopener noreferrer">Xem GitHub</a><a class="button" href="#contact">Kết nối với mình</a></div><div class="meta"><span class="chip">Công nghệ thông tin · UTH</span><span class="chip">AI ứng dụng</span><span class="chip">Phát triển web</span></div></div><div class="portrait-wrap"><img class="avatar" src="./trickgilr.jpg" alt="Ảnh đại diện của Hải Dương"></div></section>
+<section class="section" id="about"><div class="section-head"><h2>Xin chào, mình là Dương</h2><p>Học công nghệ, làm sản phẩm, chia sẻ điều hữu ích.</p></div><p class="about">Mình là sinh viên ngành Công nghệ thông tin tại Trường Đại học Giao thông vận tải TP. Hồ Chí Minh (UTH). Điều mình quan tâm là cách đưa AI vào những việc cụ thể: hỗ trợ quá trình tạo website, mở rộng khả năng sáng tạo và giúp mọi người làm việc hiệu quả hơn. Bên cạnh việc tự thực hành, mình còn đào tạo và hướng dẫn kỹ năng sử dụng AI để kiến thức này trở nên gần gũi, dễ áp dụng.</p></section>
+<section class="section" id="focus"><div class="section-head"><h2>Mình đang tập trung vào</h2><p>Những điều mình học và chia sẻ mỗi ngày.</p></div><div class="grid"><article class="card"><h3>Tạo website với AI</h3><p>Thử nghiệm cách đi từ một ý tưởng ban đầu đến website rõ ràng, hữu ích và có thể sử dụng.</p><div class="tagrow"><span class="tag">AI ứng dụng</span><span class="tag">Phát triển web</span></div></article><article class="card"><h3>Đào tạo kỹ năng sử dụng AI</h3><p>Giúp người học biết cách đặt yêu cầu, chọn cách dùng phù hợp và đưa AI vào học tập hoặc công việc.</p><div class="tagrow"><span class="tag">Đào tạo</span><span class="tag">Chia sẻ kiến thức</span></div></article></div></section>
+<section class="section" id="contact"><div class="section-head"><h2>Kết nối</h2><p>Dù là trao đổi về AI, web hay một ý tưởng mới.</p></div><div class="contact"><a href="https://github.com/duongdvh" target="_blank" rel="noopener noreferrer">GitHub · @duongdvh</a><a href="https://t.me/hackatoo" target="_blank" rel="noopener noreferrer">Telegram · @hackatoo</a><a href="mailto:duongdvh.py@gmail.com">Email · duongdvh.py@gmail.com</a></div></section></main>
+<footer>© 2026 Đào Văn Hải Dương · Sinh viên Công nghệ thông tin tại UTH</footer></div></body></html>
