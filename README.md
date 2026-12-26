@@ -12,7 +12,7 @@ Website tĩnh giới thiệu Hải Dương (HACKATO), sinh viên IT tại UTH, h
 - **HTML5:** cấu trúc semantic, điều hướng theo section, metadata, alt text và thuộc tính ARIA.
 - **CSS:** custom properties/design tokens, Grid, Flexbox, responsive, gradient, transitions, hover/focus và keyframe animation.
 - **JavaScript thuần:** slideshow ảnh, chọn ngẫu nhiên và preload ảnh, nút trước/sau/tạm dừng, xoay tên, menu mobile, thanh tiến độ, nút lên đầu và IntersectionObserver.
-- **Accessibility:** điều khiển có nhãn, hỗ trợ bàn phím và prefers-reduced-motion. Slideshow tự dừng khi người xem bật chế độ giảm chuyển động.
+- **Accessibility:** liên kết bỏ qua điều hướng, focus bàn phím rõ ràng và prefers-reduced-motion. Slideshow tự dừng khi người xem bật chế độ giảm chuyển động.
 - **GitHub Pages:** host website tĩnh từ nhánh main, không cần framework, backend hay bước build.
 
 ## Cấu trúc
@@ -29,7 +29,7 @@ Website tĩnh giới thiệu Hải Dương (HACKATO), sinh viên IT tại UTH, h
 
 1. Sửa nội dung, liên kết và thông tin trong <code>index.html</code>. Biệt danh @hackato khác Telegram @hackatoo.
 2. Đổi tên trong mảng <code>identityWords</code> của <code>script.js</code>; giữ thuộc tính <code>data-identity-rotation</code> đồng bộ ở logo và banner.
-3. Tải ảnh JPG vào thư mục <code>images/</code> với tên <code>picture.jpg</code>, <code>picture1.jpg</code>, <code>picture2.jpg</code>... Slideshow tự dò tới số 50, bỏ qua số còn thiếu và xếp ảnh tìm được theo thứ tự; không cần sửa danh sách trong JavaScript.
+3. Tải ảnh JPG vào thư mục <code>images/</code> với tên <code>picture.jpg</code>, <code>picture1.jpg</code>, <code>picture2.jpg</code>... Slideshow tự dò tới số 50 theo từng nhóm 6 ảnh, bỏ qua số thiếu và dừng sau 6 số trống liên tiếp để tránh gọi quá nhiều tệp không tồn tại. Hãy tiếp tục đánh số từ ảnh cuối hiện có để ảnh mới được phát hiện tự động; không cần sửa JavaScript.
 4. Đổi màu tại đầu <code>style.css</code>. Thời gian slideshow đặt bằng 5200 mili giây; breakpoint điện thoại là 800px.
 5. Mở <code>index.html</code> hoặc dùng VS Code Live Server. Để xuất bản bản sao, fork/clone repo, thay nội dung và ảnh, rồi vào **Settings → Pages → Deploy from a branch**, chọn **main** và **/(root)**.
 
@@ -48,7 +48,7 @@ A static profile website for Hải Dương (HACKATO), an IT student at UTH, cove
 - **HTML5:** semantic structure, section navigation, metadata, image alt text, and ARIA attributes.
 - **CSS:** custom properties/design tokens, Grid, Flexbox, responsive layouts, gradients, transitions, hover/focus states, and keyframe animations.
 - **Vanilla JavaScript:** portrait slideshow, random selection and preloading, previous/next/pause controls, rotating identity, mobile menu, reading progress, back-to-top, and IntersectionObserver.
-- **Accessibility:** named controls, keyboard support, and prefers-reduced-motion. The slideshow pauses when reduced motion is enabled.
+- **Accessibility:** named controls, a skip-navigation link, visible keyboard focus, and prefers-reduced-motion. The slideshow pauses when reduced motion is enabled.
 - **GitHub Pages:** static hosting from the main branch with no framework, backend, or build step.
 
 ## Project files
@@ -65,7 +65,7 @@ A static profile website for Hải Dương (HACKATO), an IT student at UTH, cove
 
 1. Edit profile copy, links, and details in <code>index.html</code>. The nickname @hackato is separate from Telegram @hackatoo.
 2. Change <code>identityWords</code> in <code>script.js</code>; keep both <code>data-identity-rotation</code> attributes in sync.
-3. Add JPG files to <code>images/</code> as <code>picture.jpg</code>, <code>picture1.jpg</code>, <code>picture2.jpg</code>, and so on. The slideshow scans through number 50, skips missing numbers, and loads found images in order; no JavaScript list edit is needed.
+3. Add JPG files to <code>images/</code> as <code>picture.jpg</code>, <code>picture1.jpg</code>, <code>picture2.jpg</code>, and so on. The slideshow scans through number 50 in batches of six, skips missing numbers, and stops after six consecutive missing files to avoid excessive 404 requests. Continue numbering from the last existing photo so new files are discovered automatically; no JavaScript list edit is needed.
 4. Edit colors at the top of <code>style.css</code>. The slideshow delay is 5200 milliseconds and the mobile breakpoint is 800px.
 5. Preview <code>index.html</code> directly or with VS Code Live Server. To publish a copy, fork/clone the repository, replace its content and photos, then open **Settings → Pages → Deploy from a branch**, select **main** and **/(root)**.
 
