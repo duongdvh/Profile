@@ -61,7 +61,7 @@
     projects: [
       {
         name: "SkillLoop",
-        status: "Đang hoàn thiện",
+        status: "Đang phát triển",
         goal: "Giúp mọi người học kỹ năng bằng mục tiêu nhỏ, lộ trình thực hành, AI Coach và cộng đồng; hướng tới lưu tiến độ khi cấu hình Supabase.",
         repoUrl: "https://github.com/duongdvh/SkillLoop"
       },
