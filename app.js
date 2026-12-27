@@ -73,6 +73,23 @@
         repoUrl: "https://github.com/duongdvh/Gon"
       }
     ],
+    upcomingPlans: [
+      {
+        name: "Video & nội dung cùng AI",
+        status: "Ý tưởng mở · tìm cộng sự",
+        goal: "Cùng người sáng tạo hoặc đội nhóm thử quy trình biến ý tưởng thành video và nội dung số. Mình muốn kết nối với người có ý tưởng, câu chuyện hoặc tệp khán giả cần phục vụ."
+      },
+      {
+        name: "Tiện ích AI cho công việc",
+        status: "Ý tưởng mở · tìm cộng sự",
+        goal: "Chọn một việc lặp lại trong học tập hoặc công việc, rồi cùng thử cách dùng AI và web để đơn giản hóa. Mình muốn nghe vấn đề thực tế từ người dùng tiềm năng."
+      },
+      {
+        name: "Chia sẻ kỹ năng AI thực hành",
+        status: "Kế hoạch · mở kết nối",
+        goal: "Phát triển nội dung hướng dẫn dễ áp dụng cho người mới. Mình sẵn sàng kết nối với người muốn cùng xây dựng chủ đề hoặc tổ chức buổi chia sẻ."
+      }
+    ],
     futureFeatures: [
       { code: "01 — PROJECT FINDER", title: "Bộ lọc dự án", description: "Lọc sản phẩm theo lĩnh vực, công nghệ và trạng thái để người xem tìm đúng điều họ quan tâm." },
       { code: "02 — NOTES", title: "Góc chia sẻ kiến thức", description: "Đăng ghi chú ngắn về AI, cách làm website và những bài học rút ra từ công việc freelance." },
@@ -207,6 +224,21 @@
     }));
   }
 
+  function renderUpcoming(container, plans) {
+    if (!container) return;
+    container.replaceChildren(...plans.map(plan => {
+      const row = element("tr", "project-row roadmap-row");
+      const nameCell = element("td", "project-name-cell");
+      nameCell.dataset.label = "Hướng dự án";
+      nameCell.append(element("strong", "project-name", plan.name));
+      if (plan.status) nameCell.append(element("span", "project-status", plan.status));
+      const goalCell = element("td", "project-goal-cell", plan.goal);
+      goalCell.dataset.label = "Mục tiêu & lời mời hợp tác";
+      row.append(nameCell, goalCell);
+      return row;
+    }));
+  }
+
   function renderPartners(container, collaboration) {
     if (!container) return;
     const current = element("article", "partner-card partner-current");
@@ -269,7 +301,7 @@
     renderCards(document.querySelector("#skill-cards"), data.skills, "skill");
     setText("#skills-note", data.skillsNote);
     renderSteps(document.querySelector("#approach-steps"), data.approach);
-    renderProjects(document.querySelector("#project-rows"), data.projects);
+    renderProjects(document.querySelector("#project-rows"), data.projects);\n    renderUpcoming(document.querySelector("#roadmap-rows"), data.upcomingPlans);
     renderCards(document.querySelector("#future-feature-cards"), data.futureFeatures, "focus");
     setText("#collaboration-summary", data.collaboration.summary);
     renderChips(document.querySelector("#collaboration-topics"), data.collaboration.topics);
