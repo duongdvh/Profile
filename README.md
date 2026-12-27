@@ -57,7 +57,7 @@ Chỉ cần `name` và `goal`; `status`, `websiteUrl`, `repoUrl` là tùy chọn
 }
 ```
 
-6. Cập nhật công cụ hợp tác trong `collaboration`, và các kênh trong `contacts`. Riêng liên kết Zalo có thể để dạng URL; giao diện chỉ hiện lời mời kết nối, không hiện số điện thoại.
+6. Cập nhật công cụ hợp tác trong `collaboration`, và các kênh trong `contacts`.
 7. Đổi màu ở đầu `style.css`. Thời gian tự chuyển ảnh nằm ở `PROFILE_DATA.photos.intervalMs` (mặc định 5200 ms).
 
 ## Ảnh tự dò
@@ -150,7 +150,7 @@ Only `name` and `goal` are required. `status`, `websiteUrl`, and `repoUrl` are o
 }
 ```
 
-6. Edit collaboration details in `collaboration` and contact channels in `contacts`. The Zalo link is shown as a connect action; the phone number itself is not displayed.
+6. Edit collaboration details in `collaboration` and contact channels in `contacts`.
 7. Edit colors at the top of `style.css`. Automatic photo changes are configured by `PROFILE_DATA.photos.intervalMs` (5200 ms by default).
 
 ## Automatic photo discovery
