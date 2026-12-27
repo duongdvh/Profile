@@ -301,7 +301,8 @@
     renderCards(document.querySelector("#skill-cards"), data.skills, "skill");
     setText("#skills-note", data.skillsNote);
     renderSteps(document.querySelector("#approach-steps"), data.approach);
-    renderProjects(document.querySelector("#project-rows"), data.projects);\n    renderUpcoming(document.querySelector("#roadmap-rows"), data.upcomingPlans);
+    renderProjects(document.querySelector("#project-rows"), data.projects);
+    renderUpcoming(document.querySelector("#roadmap-rows"), data.upcomingPlans);
     renderCards(document.querySelector("#future-feature-cards"), data.futureFeatures, "focus");
     setText("#collaboration-summary", data.collaboration.summary);
     renderChips(document.querySelector("#collaboration-topics"), data.collaboration.topics);
