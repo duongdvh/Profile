@@ -13,6 +13,7 @@
       heroSummary: "Bạn có ý tưởng? Mình cùng AI tìm cách biến nó thành giá trị thực tế — từ video, website và nội dung số đến giải pháp cho những vấn đề cụ thể.",
       heroChips: ["Freelancer · AI × Web", "Tạo video & nội dung bằng AI", "Website · Giải quyết vấn đề", "HACKATO · @hackato"],
       about: "Mình là sinh viên IT tại UTH. Trong công việc freelance, mình ứng dụng AI để tạo video, nội dung, website, hướng dẫn kỹ năng AI và tìm giải pháp cho những vấn đề thực tế.",
+      aboutSubtitle: "Một sinh viên IT thích khám phá cách công nghệ có thể giúp mọi người làm được nhiều điều hơn.",
       imageAlt: "Ảnh chân dung Hải Dương",
       footerLine: "HACKATO · Freelancer AI × Web"
     },
@@ -169,7 +170,7 @@
         card.append(content, element("span", "skill-state", item.state));
         return card;
       }
-      card.append(element("span", "number", String(index + 1).padStart(2, "0") + " — " + item.code));
+      card.append(element("span", "number", item.code));
       const arrow = element("span", "arrow", "↗");
       arrow.setAttribute("aria-hidden", "true");
       card.append(arrow, element("h3", "", item.title), element("p", "", item.description));
@@ -258,10 +259,10 @@
       node.textContent = data.person.aliases[0];
     });
     renderChips(document.querySelector("#hero-chips"), data.person.heroChips);
-    setText("#portrait", "");
     const portrait = document.querySelector("#portrait");
     if (portrait) portrait.alt = data.person.imageAlt;
     setText("#about-heading", data.biographyHeading);
+    setText("#about-subtitle", data.person.aboutSubtitle);
     setText("#about-summary", data.person.about);
     setText("#focus-summary", data.focusIntro);
     renderCards(document.querySelector("#focus-cards"), data.focus, "focus");
