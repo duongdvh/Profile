@@ -8,14 +8,14 @@
       displayName: "Hải Dương",
       aliases: ["HAI DUONG", "HACKATO"],
       aliasHandle: "@hackato",
-      role: "FREELANCER · AI × WEB",
-      eyebrow: "Freelancer · Từ ý tưởng đến giá trị · AI đồng hành",
+      role: "FREELANCER | ALL THINGS IT & AI",
+      eyebrow: "Freelancer | All things IT & AI",
       heroSummary: "Bạn có ý tưởng? Mình cùng AI tìm cách biến nó thành giá trị thực tế — từ video, website và nội dung số đến giải pháp cho những vấn đề cụ thể.",
-      heroChips: ["Freelancer · AI × Web", "Tạo video & nội dung bằng AI", "Website · Giải quyết vấn đề", "HACKATO · @hackato"],
+      heroChips: ["Freelancer | All things IT & AI", "Tạo video & nội dung bằng AI", "Website · Giải quyết vấn đề", "HACKATO · @hackato"],
       about: "Mình là sinh viên IT tại UTH. Trong công việc freelance, mình ứng dụng AI để tạo video, nội dung, website, hướng dẫn kỹ năng AI và tìm giải pháp cho những vấn đề thực tế.",
-      aboutSubtitle: "Một sinh viên IT thích khám phá cách công nghệ có thể giúp mọi người làm được nhiều điều hơn.",
+      aboutSubtitle: "Mình quan tâm đến cách công nghệ giúp mọi người biến ý tưởng thành kết quả hữu ích.",
       imageAlt: "Ảnh chân dung Hải Dương",
-      footerLine: "HACKATO · Freelancer AI × Web"
+      footerLine: "HACKATO · Freelancer | All things IT & AI"
     },
     photos: {
       directory: "./images/",
@@ -96,7 +96,7 @@
       { code: "03 — QUICK CONTACT", title: "Gửi yêu cầu hợp tác", description: "Biểu mẫu gọn để người xem mô tả mục tiêu, phạm vi và cách muốn cùng triển khai." }
     ],
     collaboration: {
-      summary: "Mình mong được kết nối với người muốn tạo video, nội dung số, website hoặc tìm cách giải quyết công việc cùng AI.",
+      summary: "Bạn muốn phát triển ý tưởng, tạo nội dung hay giải quyết một công việc bằng AI? Hãy chọn kênh phù hợp tại mục Kết nối bên dưới và gửi mình mục tiêu cùng điều bạn đang vướng.",
       topics: ["Ý tưởng video & nội dung số", "Website & sản phẩm số", "Giải pháp AI cho công việc", "Chia sẻ kỹ năng AI", "Góp ý và trao đổi ý tưởng"],
       currentTools: {
         label: "CÔNG CỤ AI ĐANG ĐỒNG HÀNH",
@@ -277,7 +277,7 @@
 
   function renderProfile(data) {
     const fullName = data.person.firstName + " " + data.person.displayName;
-    document.title = fullName + " · AI × Web";
+    document.title = fullName + " | Freelancer | All things IT & AI";
     setText("#hero-name-first", data.person.firstName);
     setText("#hero-name-last", data.person.displayName + ".");
     setText("#header-role", data.person.role);
