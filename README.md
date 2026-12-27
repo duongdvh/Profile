@@ -45,7 +45,17 @@ Mở `app.js`, tìm đối tượng `PROFILE_DATA` ở đầu file:
 }
 ```
 
-Chỉ cần `name` và `goal`; `status`, `websiteUrl`, `repoUrl` là tùy chọn. Bảng này dành cho sản phẩm đã có mã nguồn hoặc đang phát triển. Có thể bỏ URL nếu dự án chưa công khai liên kết.\n\n5. Sửa các hướng đang tìm cộng sự trong `upcomingPlans`. Đây là ý tưởng/kế hoạch mở, không phải dự án đã phát hành. Mỗi mục có dạng:
+Chỉ cần `name` và `goal`; `status`, `websiteUrl`, `repoUrl` là tùy chọn. Bảng này dành cho sản phẩm đã có mã nguồn hoặc đang phát triển. Có thể bỏ URL nếu dự án chưa công khai liên kết.
+
+5. Sửa các hướng đang tìm cộng sự trong `upcomingPlans`. Đây là ý tưởng/kế hoạch mở, không phải dự án đã phát hành. Mỗi mục có dạng:
+
+```js
+{
+  name: "Hướng dự án",
+  status: "Ý tưởng mở · tìm cộng sự",
+  goal: "Mục tiêu dự kiến và lời mời cùng thử nghiệm."
+}
+```
 
 6. Cập nhật công cụ hợp tác trong `collaboration`, và các kênh trong `contacts`. Riêng liên kết Zalo có thể để dạng URL; giao diện chỉ hiện lời mời kết nối, không hiện số điện thoại.
 7. Đổi màu ở đầu `style.css`. Thời gian tự chuyển ảnh nằm ở `PROFILE_DATA.photos.intervalMs` (mặc định 5200 ms).
@@ -108,9 +118,19 @@ Open `app.js` and find the `PROFILE_DATA` object near the top:
 }
 ```
 
-Only `name` and `goal` are required. `status`, `websiteUrl`, and `repoUrl` are optional. The page renders the **Project name** and **Intended goal** columns automatically. Omit a URL when a project does not have a public link yet.
+Only `name` and `goal` are required. `status`, `websiteUrl`, and `repoUrl` are optional. Omit a URL when a project does not have a public link yet.
 
-5. Edit collaboration details in `collaboration` and contact channels in `contacts`. The Zalo link is shown as a connect action; the phone number itself is not displayed.
+5. Edit open directions seeking collaborators in `upcomingPlans`. These are ideas/plans, not released projects. Each item follows this shape:
+
+```js
+{
+  name: "Open direction",
+  status: "Early idea · seeking collaborators",
+  goal: "Expected outcome and invitation to explore it together."
+}
+```
+
+6. Edit collaboration details in `collaboration` and contact channels in `contacts`. The Zalo link is shown as a connect action; the phone number itself is not displayed.
 7. Edit colors at the top of `style.css`. Automatic photo changes are configured by `PROFILE_DATA.photos.intervalMs` (5200 ms by default).
 
 ## Automatic photo discovery
