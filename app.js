@@ -72,8 +72,7 @@
         goal: "Gom tiện ích số và công cụ Idea → AI vào một website dễ dùng, ưu tiên riêng tư và xử lý tệp ngay trên thiết bị.",
         websiteUrl: "https://duongdvh.github.io/Gon/",
         repoUrl: "https://github.com/duongdvh/Gon"
-      }
-,
+      },
       {
         name: "Creator-Auto-Studio",
         status: "Đang phát triển",
