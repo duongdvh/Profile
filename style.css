@@ -295,7 +295,7 @@ nav a {
 #header-role.is-changing {
   animation: identity-swap .48s cubic-bezier(.2,.8,.2,1);
 }
-@media (max-width: 1100px) {
+@media (max-width: 1200px) {
   .header-inner { flex-wrap: wrap; }
   .menu-toggle { display: inline-flex; }
   .header-pill { margin-left: auto; }
