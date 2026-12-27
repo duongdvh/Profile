@@ -8,7 +8,8 @@
       displayName: "Hải Dương",
       aliases: ["HAI DUONG", "HACKATO"],
       aliasHandle: "@hackato",
-      role: "FREELANCER | ALL THINGS IT & AI",
+      role: "FREELANCER | IT & AI",
+      roleOptions: ["FREELANCER | IT & AI", "FREELANCER - ALL THINGS IT & AI"],
       eyebrow: "Freelancer | All things IT & AI",
       heroSummary: "Bạn có ý tưởng? Mình cùng AI tìm cách biến nó thành giá trị thực tế — từ video, website và nội dung số đến giải pháp cho những vấn đề cụ thể.",
       heroChips: ["Freelancer | All things IT & AI", "Tạo video & nội dung bằng AI", "Website · Giải quyết vấn đề", "HACKATO · @hackato"],
@@ -281,6 +282,8 @@
     setText("#hero-name-first", data.person.firstName);
     setText("#hero-name-last", data.person.displayName + ".");
     setText("#header-role", data.person.role);
+    const roleNode = document.querySelector("#header-role");
+    if (roleNode) roleNode.dataset.roleRotation = (data.person.roleOptions || [data.person.role]).join("|");
     setText("#hero-eyebrow", data.person.eyebrow);
     setText("#hero-summary", data.person.heroSummary);
     setText("#identity-handle", data.person.aliasHandle);
@@ -309,6 +312,21 @@
     renderPartners(document.querySelector("#partner-cards"), data.collaboration);
     renderContacts(document.querySelector("#contact-links"), data.contacts);
     setText("#footer-copy", "© " + new Date().getFullYear() + " " + fullName + " · " + data.person.footerLine);
+  }
+
+  function setupRoleRotation(data) {
+    const target = document.querySelector("[data-role-rotation]");
+    const roles = data.person.roleOptions || [data.person.role];
+    if (!target || reducedMotion || roles.length < 2) return;
+    let index = 0;
+    window.setInterval(() => {
+      if (document.hidden) return;
+      index = (index + 1) % roles.length;
+      target.classList.remove("is-changing");
+      void target.offsetWidth;
+      target.textContent = roles[index];
+      target.classList.add("is-changing");
+    }, 3200);
   }
 
   function setupIdentityRotation(data) {
@@ -519,6 +537,7 @@
     setupScrollEffects();
     setupRevealAndSectionNav();
     setupIdentityRotation(PROFILE_DATA);
+    setupRoleRotation(PROFILE_DATA);
     startQuoteRotation(PROFILE_DATA);
     setupPhotoCarousel(PROFILE_DATA.photos).catch(error => console.error("Could not start photo carousel.", error));
     const profileData = await loadProfileData();
