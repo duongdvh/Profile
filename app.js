@@ -8,8 +8,8 @@
       displayName: "Hải Dương",
       aliases: ["HAI DUONG", "HACKATO"],
       aliasHandle: "@hackato",
-      role: "FREELANCER | IT & AI",
-      roleOptions: ["FREELANCER | IT & AI", "FREELANCER - ALL THINGS IT & AI"],
+      role: "FREELANCER",
+      roleOptions: ["FREELANCER", "ALL THINGS IT & AI"],
       eyebrow: "Freelancer | All things IT & AI",
       heroSummary: "Bạn có ý tưởng? Mình cùng AI tìm cách biến nó thành giá trị thực tế — từ video, website và nội dung số đến giải pháp cho những vấn đề cụ thể.",
       heroChips: ["Freelancer | All things IT & AI", "Tạo video & nội dung bằng AI", "Website · Giải quyết vấn đề", "HACKATO · @hackato"],
@@ -72,6 +72,13 @@
         goal: "Gom tiện ích số và công cụ Idea → AI vào một website dễ dùng, ưu tiên riêng tư và xử lý tệp ngay trên thiết bị.",
         websiteUrl: "https://duongdvh.github.io/Gon/",
         repoUrl: "https://github.com/duongdvh/Gon"
+      }
+,
+      {
+        name: "Creator-Auto-Studio",
+        status: "Đang phát triển",
+        goal: "Ứng dụng desktop local-first để tạo video ngắn, quản lý AI Skills, render video dọc và chuẩn bị lịch nội dung cho YouTube, Facebook Page và TikTok.",
+        repoUrl: "https://github.com/duongdvh/Creator-Auto-Studio"
       }
     ],
     upcomingPlans: [
