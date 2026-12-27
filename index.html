@@ -14,7 +14,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <title>Đào Văn Hải Dương · AI × Web</title>
   <link rel="stylesheet" href="./style.css">
-  <script src="./script.js" defer></script>
+  <script src="./app.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#content">Bỏ qua đến nội dung chính</a>
@@ -33,22 +33,22 @@
         <a href="#collaboration">Hợp tác</a>
         <a href="#contact">Kết nối</a>
       </nav>
-      <span class="header-pill"><i class="pulse-dot"></i> FREELANCER · AI × WEB</span>
+      <span class="header-pill"><i class="pulse-dot"></i> <span id="header-role">FREELANCER · AI × WEB</span></span>
     </div>
   </header>
 
   <main class="wrap" id="top">
     <section class="hero" id="content" aria-labelledby="page-title">
       <div class="hero-copy">
-        <div class="eyebrow"><i class="pulse-dot"></i> Freelancer · Từ ý tưởng đến giá trị · AI đồng hành</div>
-        <h1 id="page-title">Đào Văn<br><span class="gradient-text">Hải Dương.</span></h1>
-        <div class="identity-banner" aria-label="Hải Dương, HACKATO, biệt danh @hackato"><span class="identity-caption">NAME · ALIAS</span><span class="identity-rotator identity-hero" data-identity-rotation="HAI DUONG|HACKATO">HAI DUONG</span><span class="identity-handle">@hackato</span></div>
-        <p class="intro">Bạn có ý tưởng? Mình cùng AI tìm cách biến nó thành giá trị thực tế — từ video, website và nội dung số đến giải pháp cho những vấn đề cụ thể.</p>
+        <div class="eyebrow"><i class="pulse-dot"></i> <span id="hero-eyebrow">Freelancer · Từ ý tưởng đến giá trị · AI đồng hành</span></div>
+        <h1 id="page-title"><span id="hero-name-first">Đào Văn</span><br><span class="gradient-text" id="hero-name-last">Hải Dương.</span></h1>
+        <div class="identity-banner" id="identity-banner" aria-label="Hải Dương, HACKATO, biệt danh @hackato"><span class="identity-caption">NAME · ALIAS</span><span class="identity-rotator identity-hero" data-identity-rotation="HAI DUONG|HACKATO">HAI DUONG</span><span class="identity-handle" id="identity-handle">@hackato</span></div>
+        <p class="intro" id="hero-summary">Bạn có ý tưởng? Mình cùng AI tìm cách biến nó thành giá trị thực tế — từ video, website và nội dung số đến giải pháp cho những vấn đề cụ thể.</p>
         <div class="actions">
           <a class="button primary" href="https://github.com/duongdvh" target="_blank" rel="noopener noreferrer">✦ Xem GitHub</a>
           <a class="button" href="#contact">Kết nối với mình ↗</a>
         </div>
-        <div class="chips">
+        <div class="chips" id="hero-chips">
           <span class="chip">Freelancer · AI × Web</span>
           <span class="chip">Tạo video & nội dung bằng AI</span>
           <span class="chip">Website · Giải quyết vấn đề</span>
@@ -84,21 +84,21 @@
 
     <section class="section reveal" id="about">
       <div class="section-head">
-        <div><div class="section-kicker">01 / Giới thiệu</div><h2>Chào bạn, mình là Dương</h2></div>
-        <p>Một sinh viên IT thích khám phá cách công nghệ có thể giúp mọi người làm được nhiều điều hơn.</p>
+        <div><div class="section-kicker">01 / Giới thiệu</div><h2 id="about-heading">Chào bạn, mình là Dương</h2></div>
+        <p id="about-subtitle">Một sinh viên IT thích khám phá cách công nghệ có thể giúp mọi người làm được nhiều điều hơn.</p>
       </div>
       <div class="about-panel">
         <div class="about-mark">AI<br>× WEB</div>
-        <p>Mình là <strong>sinh viên IT tại UTH</strong>. Trong công việc freelance, mình ứng dụng AI để tạo video, nội dung, website, hướng dẫn kỹ năng AI và tìm giải pháp cho những vấn đề thực tế.</p>
+        <p id="about-summary">Mình là sinh viên IT tại UTH. Trong công việc freelance, mình ứng dụng AI để tạo video, nội dung, website, hướng dẫn kỹ năng AI và tìm giải pháp cho những vấn đề thực tế.</p>
       </div>
     </section>
 
     <section class="section reveal" id="focus">
       <div class="section-head">
         <div><div class="section-kicker">02 / Mối quan tâm</div><h2>Điều mình đang theo đuổi</h2></div>
-        <p>Chỉ cần có ý tưởng, mình cùng AI sẽ tìm cách đưa nó thành một kết quả hữu ích.</p>
+        <p id="focus-summary">Chỉ cần có ý tưởng, mình cùng AI sẽ tìm cách đưa nó thành một kết quả hữu ích.</p>
       </div>
-      <div class="card-grid">
+      <div class="card-grid" id="focus-cards">
         <article class="card"><span class="number">01 — CREATE</span><span class="arrow">↗</span><h3>Tạo video & nội dung số</h3><p>Dùng AI hỗ trợ phát triển ý tưởng thành video và nội dung phù hợp mục tiêu.</p></article>
         <article class="card"><span class="number">02 — BUILD</span><span class="arrow">↗</span><h3>Phát triển web với AI</h3><p>Biến ý tưởng thành website và sản phẩm số rõ ràng, dễ sử dụng.</p></article>
         <article class="card"><span class="number">03 — SOLVE</span><span class="arrow">↗</span><h3>Giải quyết vấn đề cùng AI</h3><p>Chia nhỏ việc cần làm, thử cách tiếp cận và hướng dẫn kỹ năng AI thực tế.</p></article>
@@ -110,13 +110,13 @@
         <div><div class="section-kicker">03 / Kỹ năng & công cụ</div><h2>Mình xây dựng bằng gì?</h2></div>
         <p>Kỹ năng mình đang thực hành để biến ý tưởng thành trải nghiệm số hữu ích, với AI đồng hành trong từng chặng.</p>
       </div>
-      <div class="skill-grid">
+      <div class="skill-grid" id="skill-cards">
         <article class="skill-card"><span class="skill-icon">⌘</span><div><h3>Phát triển web</h3><p>HTML · CSS · JavaScript · responsive UI</p></div><span class="skill-state">BUILD</span></article>
         <article class="skill-card"><span class="skill-icon">⌁</span><div><h3>Công cụ & quy trình</h3><p>Node.js · Python · Git · GitHub</p></div><span class="skill-state">SHIP</span></article>
         <article class="skill-card"><span class="skill-icon">✳</span><div><h3>Ứng dụng AI</h3><p>Prompting · Codex · Claude · AI-assisted workflow</p></div><span class="skill-state">AI × WORK</span></article>
         <article class="skill-card"><span class="skill-icon">↗</span><div><h3>Tạo sản phẩm</h3><p>Làm rõ nhu cầu · thử nghiệm nhanh · cải tiến trải nghiệm</p></div><span class="skill-state">ITERATE</span></article>
       </div>
-      <p class="skills-note"><span class="pulse-dot"></span> Mình cập nhật kỹ năng qua từng sản phẩm và dự án thực tế.</p>
+      <p class="skills-note"><span class="pulse-dot"></span> <span id="skills-note">Mình cập nhật kỹ năng qua từng sản phẩm và dự án thực tế.</span></p>
     </section>
 
     <section class="section reveal" id="approach">
@@ -124,7 +124,7 @@
         <div><div class="section-kicker">04 / Cách mình làm</div><h2>Từ câu hỏi đến sản phẩm</h2></div>
         <p>Một nhịp làm việc đơn giản để giữ mục tiêu rõ ràng.</p>
       </div>
-      <div class="steps">
+      <div class="steps" id="approach-steps">
         <div class="step"><b>01 · Hiểu việc cần làm</b><span>Làm rõ mục tiêu và người sẽ sử dụng.</span></div>
         <div class="step"><b>02 · Dùng AI để thử nhanh</b><span>Tạo bản đầu, quan sát và điều chỉnh.</span></div>
         <div class="step"><b>03 · Hoàn thiện rồi chia sẻ</b><span>Ưu tiên trải nghiệm dễ hiểu, hữu ích.</span></div>
@@ -133,10 +133,10 @@
 
     <section class="section reveal" id="projects">
       <div class="section-head">
-        <div><div class="section-kicker">05 / Dự án</div><h2>Một vài điều mình đang xây</h2></div>
-        <p>Hai sản phẩm đang phát triển theo hai hướng: học cùng AI và tiện ích số dùng ngay.</p>
+        <div><div class="section-kicker">05 / Dự án</div><h2>Dự án sắp tới</h2></div>
+        <p>Những hướng mình đang phát triển, cùng mục tiêu cụ thể cho từng sản phẩm.</p>
       </div>
-      <div class="card-grid project-grid">
+      <div class="project-table-wrap"><table class="project-table"><thead><tr><th scope="col">Tên dự án</th><th scope="col">Mục tiêu hướng đến</th></tr></thead><tbody id="project-rows"></tbody></table></div>
         <article class="card project-card"><span class="number">01 — LEARN × AI</span><h3>SkillLoop</h3><p>Cộng đồng học kỹ năng qua mục tiêu nhỏ, lộ trình thực hành và AI Coach. Chế độ xem trước dùng dữ liệu mẫu; tài khoản và lưu dữ liệu cần cấu hình Supabase.</p><a class="project-link" href="https://github.com/duongdvh/SkillLoop" target="_blank" rel="noopener noreferrer">Xem mã nguồn ↗</a></article>
         <article class="card project-card"><span class="number">02 — EVERYDAY TOOLS</span><h3>Gọn</h3><p>Bộ tiện ích web riêng tư để tạo prompt và kế hoạch từ ý tưởng, xử lý PDF, ảnh, văn bản, JSON, QR và thêm nhiều tác vụ thường ngày.</p><div class="project-links"><a class="project-link" href="https://duongdvh.github.io/Gon/" target="_blank" rel="noopener noreferrer">Mở website ↗</a><a class="project-link" href="https://github.com/duongdvh/Gon" target="_blank" rel="noopener noreferrer">Mã nguồn ↗</a></div></article>
         <article class="card project-card"><span class="number">03 — MORE WORK</span><h3>Các repository khác</h3><p>Xem thêm những thử nghiệm và sản phẩm mình đang phát triển trên GitHub.</p><a class="project-link" href="https://github.com/duongdvh?tab=repositories" target="_blank" rel="noopener noreferrer">Khám phá repositories ↗</a></article>
@@ -148,7 +148,7 @@
         <div><div class="section-kicker">06 / Ý tưởng phát triển</div><h2>Tính năng hữu ích trong tương lai</h2></div>
         <p>Một vài hướng nâng cấp mình có thể bổ sung khi dự án và nhu cầu phát triển.</p>
       </div>
-      <div class="card-grid">
+      <div class="card-grid" id="future-feature-cards">
         <article class="card"><span class="number">01 — PROJECT FINDER</span><span class="arrow">↗</span><h3>Bộ lọc dự án</h3><p>Lọc sản phẩm theo lĩnh vực, công nghệ và trạng thái để người xem tìm đúng điều họ quan tâm.</p></article>
         <article class="card"><span class="number">02 — NOTES</span><span class="arrow">↗</span><h3>Góc chia sẻ kiến thức</h3><p>Đăng ghi chú ngắn về AI, cách làm website và những bài học rút ra từ công việc freelance.</p></article>
         <article class="card"><span class="number">03 — QUICK CONTACT</span><span class="arrow">↗</span><h3>Gửi yêu cầu hợp tác</h3><p>Biểu mẫu gọn để người xem mô tả mục tiêu, phạm vi và cách muốn cùng triển khai.</p></article>
@@ -158,13 +158,13 @@
     <section class="section reveal" id="collaboration">
       <div class="section-head">
         <div><div class="section-kicker">07 / Hợp tác</div><h2>Cùng bắt đầu từ một ý tưởng</h2></div>
-        <p>Mình mong được kết nối với người muốn tạo video, nội dung số, website hoặc tìm cách giải quyết công việc cùng AI.</p>
+        <p id="collaboration-summary">Mình mong được kết nối với người muốn tạo video, nội dung số, website hoặc tìm cách giải quyết công việc cùng AI.</p>
       </div>
       <div class="collab-panel">
         <div>
           <span class="collab-label"><i class="pulse-dot"></i> CÙNG TRAO ĐỔI</span>
           <h3>Có thể cùng nhau làm gì?</h3>
-          <div class="collab-tags">
+          <div class="collab-tags" id="collaboration-topics">
             <span class="chip">Ý tưởng video & nội dung số</span>
             <span class="chip">Website & sản phẩm số</span>
             <span class="chip">Giải pháp AI cho công việc</span>
@@ -177,7 +177,7 @@
           <a class="button primary" href="https://t.me/hackatoo" target="_blank" rel="noopener noreferrer">Bắt đầu trò chuyện ↗</a>
         </div>
       </div>
-      <div class="partner-grid" aria-label="Trạng thái hợp tác">
+      <div class="partner-grid" id="partner-cards" aria-label="Trạng thái hợp tác">
         <article class="partner-card partner-current">
           <span class="partner-kicker"><i class="pulse-dot"></i> CÔNG CỤ AI ĐANG ĐỒNG HÀNH</span>
           <h3>Claude & Codex trong quy trình</h3>
@@ -199,7 +199,7 @@
           <div class="section-kicker">08 / Kết nối</div>
           <h2>Cùng trao đổi một ý tưởng nhé.</h2>
           <p>AI, web, đào tạo kỹ năng hoặc một dự án thú vị.</p>
-          <div class="contact-links">
+          <div class="contact-links" id="contact-links">
             <a href="https://t.me/hackatoo" target="_blank" rel="noopener noreferrer">Telegram · @hackatoo</a>
             <span class="contact-alias">Biệt danh · <strong>HACKATO</strong> · @hackato</span>
             <a href="mailto:duongdvh.py@gmail.com">duongdvh.py@gmail.com</a>
@@ -211,7 +211,7 @@
     </section>
   </main>
 
-  <footer class="wrap"><span>© 2026 Đào Văn Hải Dương · HACKATO · Freelancer AI × Web</span><div class="footer-links"><a href="https://github.com/duongdvh/Profile#readme">Tài liệu website</a><a href="#top">Trở về đầu trang ↑</a></div></footer>
+  <footer class="wrap"><span id="footer-copy">© 2026 Đào Văn Hải Dương · HACKATO · Freelancer AI × Web</span><div class="footer-links"><a href="https://github.com/duongdvh/Profile#readme">Tài liệu website</a><a href="#top">Trở về đầu trang ↑</a></div></footer>
   <button class="back-top" id="back-top" type="button" aria-label="Trở về đầu trang" title="Trở về đầu trang">↑</button>
 </body>
 </html>
