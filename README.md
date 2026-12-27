@@ -7,7 +7,7 @@ Tài liệu này giới thiệu cấu trúc, công nghệ và cách tùy chỉnh
 
 ## Website làm gì?
 
-Website profile một trang, giới thiệu định hướng freelancer của Hải Dương: dùng AI đồng hành để biến ý tưởng thành video, nội dung số, website và giải pháp hữu ích. Khu vực dự án có bảng **Tên dự án / Mục tiêu hướng đến** để khách ghé thăm nhanh nắm được mỗi sản phẩm đang nhằm giải quyết điều gì.
+Website profile một trang, giới thiệu định hướng freelancer của Hải Dương: dùng AI đồng hành để biến ý tưởng thành video, nội dung số, website và giải pháp hữu ích. Trang tách rõ **dự án đã và đang phát triển** (sản phẩm có mã nguồn hoặc đã có bản dùng) với **kế hoạch mở đang tìm người đồng hành**. Nhờ vậy ý tưởng mới không bị hiểu nhầm là sản phẩm đã phát hành.
 
 ## Công nghệ và tính năng
 
@@ -33,7 +33,7 @@ Mở `app.js`, tìm đối tượng `PROFILE_DATA` ở đầu file:
 1. Sửa tên, biệt danh, giới thiệu, câu mô tả đầu trang và chip tại `PROFILE_DATA.person`.
 2. Sửa 8 câu luân phiên và thời gian hiển thị tại `PROFILE_DATA.quotes` (đơn vị mili giây).
 3. Sửa mối quan tâm, kỹ năng và các bước làm việc tại `focus`, `skills`, `approach`.
-4. Thêm hoặc sửa dự án trong mảng `projects`. Mỗi mục dùng cấu trúc:
+4. Thêm hoặc sửa sản phẩm đã có mã nguồn/đang làm trong mảng `projects`. Mỗi mục dùng cấu trúc:
 
 ```js
 {
@@ -45,10 +45,10 @@ Mở `app.js`, tìm đối tượng `PROFILE_DATA` ở đầu file:
 }
 ```
 
-Chỉ cần `name` và `goal`; `status`, `websiteUrl`, `repoUrl` là tùy chọn. Bảng tự tạo hai cột **Tên dự án** và **Mục tiêu hướng đến**. Có thể xóa thuộc tính URL nếu dự án chưa công khai liên kết.
+Chỉ cần `name` và `goal`; `status`, `websiteUrl`, `repoUrl` là tùy chọn. Bảng này dành cho sản phẩm đã có mã nguồn hoặc đang phát triển. Có thể bỏ URL nếu dự án chưa công khai liên kết.\n\n5. Sửa các hướng đang tìm cộng sự trong `upcomingPlans`. Đây là ý tưởng/kế hoạch mở, không phải dự án đã phát hành. Mỗi mục có dạng:
 
-5. Cập nhật công cụ hợp tác trong `collaboration`, và các kênh trong `contacts`. Riêng liên kết Zalo có thể để dạng URL; giao diện chỉ hiện lời mời kết nối, không hiện số điện thoại.
-6. Đổi màu ở đầu `style.css`. Thời gian tự chuyển ảnh nằm ở `PROFILE_DATA.photos.intervalMs` (mặc định 5200 ms).
+6. Cập nhật công cụ hợp tác trong `collaboration`, và các kênh trong `contacts`. Riêng liên kết Zalo có thể để dạng URL; giao diện chỉ hiện lời mời kết nối, không hiện số điện thoại.
+7. Đổi màu ở đầu `style.css`. Thời gian tự chuyển ảnh nằm ở `PROFILE_DATA.photos.intervalMs` (mặc định 5200 ms).
 
 ## Ảnh tự dò
 
@@ -70,7 +70,7 @@ Chỉ cần `name` và `goal`; `status`, `websiteUrl`, `repoUrl` là tùy chọn
 
 ## What the website does
 
-A one-page profile for Hải Dương’s freelance direction: working with AI to turn ideas into videos, digital content, websites, and useful solutions. The project area uses a **Project name / Intended goal** table so visitors can quickly understand the outcome each product is working toward.
+A one-page profile for Hải Dương’s freelance direction: working with AI to turn ideas into videos, digital content, websites, and useful solutions. The page clearly separates **built and active projects** (with source code or a working version) from **open ideas seeking collaborators**, so a proposal is not mistaken for a released product.
 
 ## Technologies and features
 
@@ -96,7 +96,7 @@ Open `app.js` and find the `PROFILE_DATA` object near the top:
 1. Edit name, aliases, introduction, hero copy, and chips in `PROFILE_DATA.person`.
 2. Edit the rotating quotes and their interval in `PROFILE_DATA.quotes` (milliseconds).
 3. Edit focus areas, skills, and workflow steps in `focus`, `skills`, and `approach`.
-4. Add or edit projects in the `projects` array. Each project follows this shape:
+4. Add or edit products with source code or active development in the `projects` array. Each item follows this shape:
 
 ```js
 {
@@ -111,7 +111,7 @@ Open `app.js` and find the `PROFILE_DATA` object near the top:
 Only `name` and `goal` are required. `status`, `websiteUrl`, and `repoUrl` are optional. The page renders the **Project name** and **Intended goal** columns automatically. Omit a URL when a project does not have a public link yet.
 
 5. Edit collaboration details in `collaboration` and contact channels in `contacts`. The Zalo link is shown as a connect action; the phone number itself is not displayed.
-6. Edit colors at the top of `style.css`. Automatic photo changes are configured by `PROFILE_DATA.photos.intervalMs` (5200 ms by default).
+7. Edit colors at the top of `style.css`. Automatic photo changes are configured by `PROFILE_DATA.photos.intervalMs` (5200 ms by default).
 
 ## Automatic photo discovery
 
