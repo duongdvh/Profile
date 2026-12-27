@@ -245,3 +245,7 @@ footer { display: flex; justify-content: space-between; gap: 18px; margin-top: 7
   .project-row td::before { display:block; margin-bottom:4px; color:var(--blue); content:attr(data-label); font-size:.63rem; font-weight:850; letter-spacing:.11em; text-transform:uppercase; }
 }
 @media (prefers-reduced-motion:reduce) { .project-row,.project-links a { transition:none; } }
+
+.roadmap-table-wrap { border-color:#93b8ff42; background:linear-gradient(135deg,#101c2c,#0a1513 68%,#111b29); }
+.roadmap-table th { color:var(--blue); background:linear-gradient(90deg,#93b8ff16,#73f5c508); }
+.roadmap-row .project-status { border-color:#93b8ff55; background:#93b8ff0c; }
