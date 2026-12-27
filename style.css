@@ -249,3 +249,20 @@ footer { display: flex; justify-content: space-between; gap: 18px; margin-top: 7
 .roadmap-table-wrap { border-color:#93b8ff42; background:linear-gradient(135deg,#101c2c,#0a1513 68%,#111b29); }
 .roadmap-table th { color:var(--blue); background:linear-gradient(90deg,#93b8ff16,#73f5c508); }
 .roadmap-row .project-status { border-color:#93b8ff55; background:#93b8ff0c; }
+
+/* Emphasize the collaboration invitation while keeping contact methods in one place */
+#collaboration-summary {
+  max-width: 500px;
+  border-left: 3px solid var(--mint);
+  border-radius: 0 12px 12px 0;
+  padding: 12px 15px;
+  background: linear-gradient(110deg, #73f5c512, #93b8ff0b);
+  color: var(--text);
+  font-weight: 760;
+  line-height: 1.65;
+}
+.collab-cta p {
+  color: var(--text);
+  font-weight: 760;
+  line-height: 1.65;
+}
