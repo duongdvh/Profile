@@ -22,9 +22,14 @@ function submitContact(formData) {
   const lock = LockService.getScriptLock();
   lock.waitLock(10000);
   try {
-    const spreadsheet = SpreadsheetApp.getActiveSpreadsheet();
-    if (!spreadsheet || spreadsheet.getId() !== SPREADSHEET_ID) {
-      throw new Error("Không thể xác định bảng tính nhận lời nhắn.");
+    let spreadsheet;
+    try {
+      // A deployed web app has no active spreadsheet context. Open the target
+      // spreadsheet explicitly using its ID instead of getActiveSpreadsheet().
+      spreadsheet = SpreadsheetApp.openById(SPREADSHEET_ID);
+    } catch (error) {
+      console.error("Cannot open configured spreadsheet:", error);
+      throw new Error("Không thể mở bảng tính nhận lời nhắn. Hãy kiểm tra ID và quyền truy cập của Apps Script.");
     }
     const sheet = spreadsheet.getSheetByName(SHEET_NAME);
     if (!sheet) throw new Error("Không tìm thấy trang tính nhận tin nhắn.");
