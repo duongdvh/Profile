@@ -333,18 +333,6 @@ nav a {
 .contact-form-copy { max-width: 720px; margin: 0 auto 18px; text-align: center; }
 .contact-form-copy h2 { margin: 5px 0 8px; font-size: clamp(1.7rem, 4vw, 2.4rem); }
 .contact-form-copy > p { margin: 0; color: var(--muted); }
-.contact-privacy-note {
-  margin-top: 15px;
-  border: 1px solid #93b8ff35;
-  border-radius: 12px;
-  padding: 11px 14px;
-  background: #93b8ff0b;
-  color: #dce8f7;
-  font-size: .83rem;
-  line-height: 1.55;
-  text-align: left;
-}
-.contact-privacy-note strong { color: var(--blue); }
 .contact-form-frame {
   display: block;
   width: 100%;
