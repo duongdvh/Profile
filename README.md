@@ -185,4 +185,63 @@ Recent history mainly uses direct English descriptions. Use a concise imperative
 - Never commit secrets, real `.env` files, private data, or unnecessary generated files. Check third-party licenses and retain required notices and attribution.
 - Add a `Co-authored-by: Name <email>` trailer only for a real consenting co-author; do not rewrite shared history. On GitHub use **Commit changes…**, or stage specific files and use `git commit -m "Describe the change"`.
 
+
+
+## Biểu mẫu liên hệ ẩn danh bằng Google Sheets
+
+Biểu mẫu nằm trong `apps-script/` và được nhúng vào trang tĩnh. Google Apps Script nhận dữ liệu rồi ghi vào một tab riêng trong Google Sheets. Tên và thông tin liên hệ là tùy chọn; lời nhắn bắt buộc và bị kiểm tra ở cả trình duyệt lẫn máy chủ. Không đặt mật khẩu, token hay dữ liệu nhạy cảm trong biểu mẫu.
+
+### Vì sao xuất hiện lỗi “Không thể xác định bảng tính nhận lời nhắn”?
+
+Web app Apps Script không có bảng tính đang mở. Vì vậy `SpreadsheetApp.getActiveSpreadsheet()` có thể trả về `null` khi khách truy cập gửi biểu mẫu. Hãy mở đích theo ID bằng `SpreadsheetApp.openById(SPREADSHEET_ID)`, rồi lấy tab theo tên. Manifest cần scope `https://www.googleapis.com/auth/spreadsheets`; scope `spreadsheets.currentonly` không đủ cho lời gọi này.
+
+### Cài đặt cho website khác
+
+1. Tạo một Google Sheet riêng, giữ quyền chia sẻ ở chế độ riêng tư. Tạo tab, ví dụ `Messages`, với tiêu đề cột: `Thời gian | Tên | Lời nhắn | Liên hệ | Ẩn danh`.
+2. Trong sheet, chọn **Extensions → Apps Script** để tạo project gắn với sheet. Thêm `Code.gs` và tệp HTML giao diện của bạn.
+3. Thay `SPREADSHEET_ID` bằng ID trong URL sheet và `SHEET_NAME` bằng đúng tên tab. ID không phải mật khẩu, nhưng không cần công khai ID của sheet cá nhân trong repo mẫu; tuyệt đối không công khai quyền truy cập hay thông tin xác thực.
+4. Trong `appsscript.json`, khai báo scope Sheets đầy đủ như bên dưới. Khi triển khai, chủ sở hữu sẽ phải duyệt quyền cho Apps Script truy cập các bảng tính Google Sheets của tài khoản. Đây là quyền rộng hơn quyền chỉ đọc/ghi sheet hiện hành; chỉ triển khai mã bạn đã kiểm tra. Mã mẫu chỉ mở ID cấu hình, nhưng scope OAuth cấp khả năng rộng ở cấp tài khoản.
+
+```json
+{
+  "timeZone": "Asia/Ho_Chi_Minh",
+  "dependencies": {},
+  "exceptionLogging": "STACKDRIVER",
+  "runtimeVersion": "V8",
+  "oauthScopes": [
+    "https://www.googleapis.com/auth/spreadsheets"
+  ]
+}
+```
+
+5. Trong Apps Script, chọn **Deploy → New deployment → Web app**. Chọn chạy dưới danh tính chủ sở hữu và quyền truy cập **Anyone** để khách chưa đăng nhập gửi được. Điều này làm endpoint công khai; kiểm tra dữ liệu đầu vào, giới hạn độ dài và cân nhắc chống spam trước khi dùng rộng rãi.
+6. Sao chép URL kết thúc bằng `/exec` vào `CONTACT_FORM_URL` hoặc iframe của trang. Không dùng URL thử nghiệm `/dev` làm URL công khai.
+7. Sau khi sửa Apps Script, tạo phiên bản mới và cập nhật deployment hiện có. Kiểm tra gửi lời nhắn hợp lệ, thử chặn chuỗi chỉ có khoảng trắng, rồi xác nhận hàng mới xuất hiện trong sheet riêng.
+8. Không đưa nội dung sheet, khóa OAuth, token, hoặc dữ liệu người gửi vào repo công khai. Không bật chia sẻ công khai cho sheet để “sửa” lỗi quyền.
+
+Nếu không muốn cấp scope Sheets đầy đủ cho Apps Script, dùng Google Forms liên kết với sheet hoặc một backend riêng có quyền tối thiểu. Đổi sang một phương án khác sẽ thay đổi trải nghiệm giao diện hiện tại.
+
+
+
+## Anonymous contact form with Google Sheets
+
+The form lives in `apps-script/` and is embedded in the static site. Google Apps Script receives submissions and writes them to a dedicated Google Sheets tab. Name and contact details are optional; the message is required and validated in both the browser and server. Never collect passwords, tokens, or sensitive data here.
+
+### Why “Cannot identify the spreadsheet” appears
+
+A deployed Apps Script web app has no active spreadsheet context. Therefore `SpreadsheetApp.getActiveSpreadsheet()` can return `null` when a visitor submits the form. Open the target by ID with `SpreadsheetApp.openById(SPREADSHEET_ID)`, then retrieve the named tab. The manifest needs the `https://www.googleapis.com/auth/spreadsheets` scope; `spreadsheets.currentonly` is insufficient for this call.
+
+### Set it up for another website
+
+1. Create a private Google Sheet. Add a tab such as `Messages` with headers: `Timestamp | Name | Message | Contact | Anonymous`.
+2. In the sheet, choose **Extensions → Apps Script** to create a bound project. Add `Code.gs` and your form HTML.
+3. Replace `SPREADSHEET_ID` with the ID from the sheet URL and `SHEET_NAME` with the exact tab name. The ID is not a password, but avoid publishing a personal sheet ID in a template repository; never expose credentials or grant public access to the sheet.
+4. Set the Sheets OAuth scope in `appsscript.json` as shown above. The owner must approve Apps Script access to Google Sheets spreadsheets in their account. This is broader than access to the current spreadsheet; deploy only code you reviewed. The sample opens only the configured ID, but the OAuth scope grants account-level capability.
+5. In Apps Script, choose **Deploy → New deployment → Web app**. Run as the owner and set access to **Anyone** so visitors do not need to sign in. This creates a public endpoint; validate input, cap field lengths, and consider spam protection before wider use.
+6. Copy the URL ending in `/exec` into `CONTACT_FORM_URL` or the site iframe. Do not publish the test `/dev` URL.
+7. After editing Apps Script, create a new version and update the existing deployment. Verify a valid submission, confirm whitespace-only messages are rejected, and check that the row appears in the private sheet.
+8. Never commit sheet contents, OAuth keys, tokens, or sender data. Do not make the sheet public to work around access errors.
+
+If you do not want to grant the full Sheets scope to Apps Script, use Google Forms linked to a sheet or a separate backend with a narrower permission model. Either alternative changes the current form experience.
+
 </details>
