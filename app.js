@@ -462,6 +462,25 @@
     document.addEventListener("visibilitychange", startCarousel);
   }
 
+  function setupHeroSpotlight() {
+    const hero = document.querySelector(".hero");
+    if (!hero || reducedMotion || window.matchMedia("(pointer: coarse)").matches) return;
+    let frame = 0;
+    hero.addEventListener("pointermove", event => {
+      if (event.pointerType !== "mouse" || frame) return;
+      frame = window.requestAnimationFrame(() => {
+        const bounds = hero.getBoundingClientRect();
+        hero.style.setProperty("--pointer-x", (event.clientX - bounds.left) + "px");
+        hero.style.setProperty("--pointer-y", (event.clientY - bounds.top) + "px");
+        frame = 0;
+      });
+    }, { passive: true });
+    hero.addEventListener("pointerleave", () => {
+      hero.style.removeProperty("--pointer-x");
+      hero.style.removeProperty("--pointer-y");
+    }, { passive: true });
+  }
+
   function setupNavigation() {
     const menuButton = document.getElementById("menu-toggle");
     const nav = document.getElementById("site-nav");
@@ -555,6 +574,7 @@
     document.documentElement.classList.add("js-ready");
     renderProfile(PROFILE_DATA);
     setupNavigation();
+    setupHeroSpotlight();
     setupScrollEffects();
     setupRevealAndSectionNav();
 
