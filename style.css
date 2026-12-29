@@ -318,3 +318,46 @@ nav a {
   nav.open { display: flex; }
   nav a { border-radius: 9px; padding: 10px; text-align: left; }
 }
+
+
+/* Anonymous contact form connected to the private profile response sheet */
+.contact-form-section { margin-top: 48px; }
+.contact-form-shell {
+  overflow: hidden;
+  border: 1px solid #73f5c566;
+  border-radius: 24px;
+  padding: clamp(18px, 3vw, 30px);
+  background: radial-gradient(ellipse at 100% 0%, #93b8ff18, transparent 40%), linear-gradient(135deg, #10221d, #0a1513 68%, #101b29);
+  box-shadow: 0 24px 72px #0004;
+}
+.contact-form-copy { max-width: 720px; margin: 0 auto 18px; text-align: center; }
+.contact-form-copy h2 { margin: 5px 0 8px; font-size: clamp(1.7rem, 4vw, 2.4rem); }
+.contact-form-copy > p { margin: 0; color: var(--muted); }
+.contact-privacy-note {
+  margin-top: 15px;
+  border: 1px solid #93b8ff35;
+  border-radius: 12px;
+  padding: 11px 14px;
+  background: #93b8ff0b;
+  color: #dce8f7;
+  font-size: .83rem;
+  line-height: 1.55;
+  text-align: left;
+}
+.contact-privacy-note strong { color: var(--blue); }
+.contact-form-frame {
+  display: block;
+  width: 100%;
+  min-height: 660px;
+  border: 1px solid #ffffff12;
+  border-radius: 17px;
+  background: #0b1714;
+}
+.contact-form-fallback { margin: 12px 2px 0; color: var(--muted); font-size: .84rem; text-align: right; }
+.contact-form-fallback a { color: var(--mint); font-weight: 750; text-underline-offset: 3px; }
+@media (max-width: 600px) {
+  .contact-form-shell { padding: 14px; border-radius: 18px; }
+  .contact-form-frame { min-height: 690px; border-radius: 13px; }
+  .contact-form-fallback { text-align: left; }
+}
+@media (prefers-reduced-motion: reduce) { .contact-form-shell { scroll-behavior: auto; } }
