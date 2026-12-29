@@ -33,13 +33,27 @@ function submitContact(formData) {
     }
     const sheet = spreadsheet.getSheetByName(SHEET_NAME);
     if (!sheet) throw new Error("Không tìm thấy trang tính nhận tin nhắn.");
-    sheet.appendRow([
+    const timestampValues = sheet.getRange(2, 1, Math.max(sheet.getMaxRows() - 1, 1), 1).getValues();
+    let nextRow = 2;
+    for (let index = timestampValues.length - 1; index >= 0; index -= 1) {
+      if (timestampValues[index][0] !== "" && timestampValues[index][0] !== null) {
+        nextRow = index + 3;
+        break;
+      }
+    }
+
+    if (nextRow > sheet.getMaxRows()) {
+      sheet.insertRowsAfter(sheet.getMaxRows(), nextRow - sheet.getMaxRows());
+    }
+    sheet.getRange(nextRow, 1, 1, 5).setValues([[
       new Date(),
       safeSheetText(name),
       safeSheetText(message),
       safeSheetText(contact),
       anonymous ? "Có" : "Không"
-    ]);
+    ]]);
+    sheet.getRange(nextRow, 6).insertCheckboxes();
+    extendResolvedFilter_(sheet, nextRow);
     return { ok: true };
   } finally {
     lock.releaseLock();
@@ -57,4 +71,33 @@ function cleanField(value, maxLength, label, required) {
 
 function safeSheetText(value) {
   return /^[=+@-]/.test(value) ? "'" + value : value;
+}
+
+function extendResolvedFilter_(sheet, lastRequiredRow) {
+  let filter = sheet.getFilter();
+  const hiddenResolved = SpreadsheetApp.newFilterCriteria()
+    .setHiddenValues(["TRUE"])
+    .build();
+
+  if (!filter) {
+    sheet.getRange(1, 1, Math.max(sheet.getMaxRows(), lastRequiredRow), 6).createFilter();
+    sheet.getFilter().setColumnFilterCriteria(6, hiddenResolved);
+    return;
+  }
+
+  const filterRange = filter.getRange();
+  if (filterRange.getLastRow() >= lastRequiredRow) return;
+
+  const preservedCriteria = [];
+  for (let column = 1; column <= filterRange.getLastColumn(); column += 1) {
+    const criteria = filter.getColumnFilterCriteria(column);
+    if (criteria) preservedCriteria.push({ column, criteria });
+  }
+
+  filter.remove();
+  sheet.getRange(1, 1, Math.max(sheet.getMaxRows(), lastRequiredRow), 6).createFilter();
+  filter = sheet.getFilter();
+  for (const item of preservedCriteria) {
+    filter.setColumnFilterCriteria(item.column, item.criteria);
+  }
 }
