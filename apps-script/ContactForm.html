@@ -20,7 +20,6 @@
       background: linear-gradient(135deg, #10221d, #0b1714 70%, #101b29);
     }
     h2 { margin: 0 0 8px; font-size: 1.15rem; }
-    .privacy { margin: 0 0 18px; color: #b8cbc1; font-size: .88rem; line-height: 1.6; }
     form { display: grid; gap: 14px; }
     label { display: grid; gap: 7px; color: #d8e9e0; font-size: .84rem; font-weight: 700; }
     input, textarea {
@@ -64,7 +63,6 @@
 <body>
   <section class="card" aria-labelledby="form-title">
     <h2 id="form-title">Gửi lời nhắn</h2>
-    <p class="privacy">Để gửi ẩn danh, hãy để trống Tên và Liên hệ. Chỉ Lời nhắn là bắt buộc.</p>
     <form id="contact-form">
       <label for="name">Tên <span>(không bắt buộc)</span></label>
       <input id="name" name="name" type="text" maxlength="80" autocomplete="name" placeholder="Bạn muốn được gọi là gì?">
@@ -73,7 +71,6 @@
       <p class="hint">Tối đa 3.000 ký tự.</p>
       <label for="contact">Liên hệ <span>(không bắt buộc)</span></label>
       <input id="contact" name="contact" type="text" maxlength="180" autocomplete="off" placeholder="Email, Telegram, Zalo...">
-      <p class="hint">Để trống nếu bạn muốn gửi ẩn danh và không cần phản hồi.</p>
       <div class="website-trap" aria-hidden="true">
         <label for="website">Website</label>
         <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
@@ -90,11 +87,19 @@
     form.addEventListener("submit", event => {
       event.preventDefault();
       if (!form.reportValidity()) return;
+      const message = form.elements.message.value.trim();
+      if (!message) {
+        status.dataset.state = "error";
+        status.textContent = "Vui lòng nhập lời nhắn.";
+        form.elements.message.focus();
+        return;
+      }
       button.disabled = true;
       status.dataset.state = "";
       status.textContent = "Đang gửi lời nhắn…";
 
       const payload = Object.fromEntries(new FormData(form).entries());
+      payload.message = message;
       google.script.run
         .withSuccessHandler(result => {
           button.disabled = false;
