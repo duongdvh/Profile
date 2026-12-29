@@ -13,7 +13,7 @@ Website profile một trang, giới thiệu định hướng freelancer của H�
 
 - **HTML5:** cấu trúc semantic, điều hướng theo mục, metadata chia sẻ, alt ảnh và thuộc tính ARIA.
 - **CSS:** design tokens, Grid, Flexbox, layout responsive, gradient, chuyển cảnh, trạng thái hover/focus và animation; bảng dự án chuyển thành thẻ dễ đọc trên màn hình nhỏ.
-- **JavaScript thuần:** dữ liệu trang tập trung trong cấu hình, slideshow tự dò ảnh, nút trước/sau/tạm dừng, 8 câu về cách làm việc cùng AI đổi mỗi 5 giây, HAI DUONG/HACKATO luân phiên, menu điện thoại, tiến độ cuộn, nút lên đầu trang và hiệu ứng xuất hiện khi cuộn.
+- **JavaScript thuần:** dữ liệu trang tập trung trong cấu hình, slideshow tự dò ảnh, nút trước/sau/tạm dừng, 8 câu về cách làm việc cùng AI đổi mỗi 5 giây, HAI DUONG/HACKATO và FREELANCER/ALL THINGS IT & AI luân phiên, menu điện thoại, tiến độ cuộn, nút lên đầu trang và hiệu ứng xuất hiện khi cuộn.
 - **Accessibility:** liên kết bỏ qua điều hướng, focus bàn phím rõ, nút có tên dễ hiểu và hỗ trợ `prefers-reduced-motion`.
 - **GitHub Pages:** chạy website tĩnh từ nhánh `main`, không cần framework hay bước build.
 
@@ -123,7 +123,7 @@ A one-page profile for Hải Dương’s freelance direction: working with AI to
 
 Open `app.js` and find the `PROFILE_DATA` object near the top:
 
-1. Edit name, aliases, introduction, hero copy, and chips in `PROFILE_DATA.person`.
+1. Edit name, aliases, tagline and its rotating labels, introduction, hero copy, and chips in `PROFILE_DATA.person`.
 2. Edit the rotating quotes and their interval in `PROFILE_DATA.quotes` (milliseconds).
 3. Edit focus areas, skills, and workflow steps in `focus`, `skills`, and `approach`.
 4. Add or edit products with source code or active development in the `projects` array. Each item follows this shape:
