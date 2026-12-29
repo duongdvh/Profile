@@ -324,7 +324,7 @@
     const roles = data.person.roleOptions || [data.person.role];
     if (!target || reducedMotion || roles.length < 2) return;
     let index = 0;
-    window.setInterval(() => {
+    const timer = window.setInterval(() => {
       if (document.hidden) return;
       index = (index + 1) % roles.length;
       target.classList.remove("is-changing");
@@ -332,13 +332,14 @@
       target.textContent = roles[index];
       target.classList.add("is-changing");
     }, 3200);
+    return () => window.clearInterval(timer);
   }
 
   function setupIdentityRotation(data) {
     const targets = [...document.querySelectorAll("[data-identity-rotation]")];
-    if (reducedMotion || targets.length < 1) return;
+    if (reducedMotion || targets.length < 1 || data.person.aliases.length < 2) return;
     let index = 0;
-    window.setInterval(() => {
+    const timer = window.setInterval(() => {
       if (document.hidden) return;
       index = (index + 1) % data.person.aliases.length;
       targets.forEach(target => {
@@ -348,6 +349,7 @@
         target.classList.add("is-changing");
       });
     }, 2600);
+    return () => window.clearInterval(timer);
   }
 
   async function discoverPhotoPaths(settings) {
@@ -390,7 +392,7 @@
       if (stored !== null) previous = Number(stored);
     } catch (_) {}
     const choices = photoPaths.map((_, index) => index).filter(index => index !== previous);
-    let activePhoto = choices[Math.floor(Math.random() * choices.length)];
+    let activePhoto = choices.length ? choices[Math.floor(Math.random() * choices.length)] : 0;
     let activeRequest = 0;
 
     function showPhoto(index, animate) {
@@ -443,6 +445,19 @@
       paused = !paused;
       updatePauseButton();
       startCarousel();
+    });
+    const photoCard = portrait.closest(".portrait-card");
+    photoCard?.addEventListener("mouseenter", () => {
+      if (photoTimer) window.clearInterval(photoTimer);
+      photoTimer = null;
+    });
+    photoCard?.addEventListener("mouseleave", startCarousel);
+    photoCard?.addEventListener("focusin", () => {
+      if (photoTimer) window.clearInterval(photoTimer);
+      photoTimer = null;
+    });
+    photoCard?.addEventListener("focusout", event => {
+      if (!photoCard.contains(event.relatedTarget)) startCarousel();
     });
     document.addEventListener("visibilitychange", startCarousel);
   }
@@ -524,7 +539,7 @@
     const quote = document.getElementById("ai-quote");
     if (!quote || reducedMotion || data.quotes.items.length < 2) return;
     let index = 0;
-    window.setInterval(() => {
+    const timer = window.setInterval(() => {
       if (document.hidden) return;
       index = (index + 1) % data.quotes.items.length;
       quote.classList.add("quote-changing");
@@ -533,6 +548,7 @@
         quote.classList.remove("quote-changing");
       }, 180);
     }, data.quotes.intervalMs);
+    return () => window.clearInterval(timer);
   }
 
   async function initialize() {
@@ -541,12 +557,25 @@
     setupNavigation();
     setupScrollEffects();
     setupRevealAndSectionNav();
-    setupIdentityRotation(PROFILE_DATA);
-    setupRoleRotation(PROFILE_DATA);
-    startQuoteRotation(PROFILE_DATA);
+
+    let stopRotations = () => {};
+    function startRotations(data) {
+      stopRotations();
+      const cleanups = [
+        setupIdentityRotation(data),
+        setupRoleRotation(data),
+        startQuoteRotation(data)
+      ].filter(cleanup => typeof cleanup === "function");
+      stopRotations = () => cleanups.forEach(cleanup => cleanup());
+    }
+    startRotations(PROFILE_DATA);
+
     setupPhotoCarousel(PROFILE_DATA.photos).catch(error => console.error("Could not start photo carousel.", error));
     const profileData = await loadProfileData();
-    if (profileData !== PROFILE_DATA) renderProfile(profileData);
+    if (profileData !== PROFILE_DATA) {
+      renderProfile(profileData);
+      startRotations(profileData);
+    }
   }
 
   initialize();
