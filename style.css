@@ -349,3 +349,53 @@ nav a {
   .contact-form-fallback { text-align: left; }
 }
 @media (prefers-reduced-motion: reduce) { .contact-form-shell { scroll-behavior: auto; } }
+
+
+/* Small interaction refinements and gentle motion */
+::selection { color: #07110f; background: var(--mint); }
+:where(a, button) { -webkit-tap-highlight-color: transparent; }
+.button:active, .icon-button:active { transform: translateY(1px) scale(.98); }
+.chip { transition: border-color .2s, background .2s, transform .2s; }
+.chip:hover { border-color: #73f5c54a; background: #73f5c50d; transform: translateY(-2px); }
+.hero { position: relative; isolation: isolate; }
+.hero::before {
+  position: absolute; inset: -20px -35px; z-index: -1; content: "";
+  pointer-events: none; opacity: .68;
+  background: radial-gradient(360px circle at var(--pointer-x, 74%) var(--pointer-y, 38%), #73f5c510, transparent 72%);
+  transition: opacity .3s;
+}
+.portrait-card { transition: box-shadow .25s, filter .25s; }
+.portrait-card:hover { filter: saturate(1.08); box-shadow: 0 30px 100px #48e8b02c; }
+.portrait-card:active { transform: rotate(1deg) scale(.985); }
+.photo-controls { z-index: 4; }
+.icon-button { box-shadow: 0 8px 24px #0004; }
+.ticker:hover .ticker-track, .ticker:focus-within .ticker-track { animation-play-state: paused; }
+.step { transition: transform .22s, background .22s, border-color .22s; }
+.step:hover { transform: translateX(4px); border-left-color: var(--lime); background: linear-gradient(90deg, #73f5c518, transparent); }
+.project-status { transition: color .2s, background .2s, border-color .2s; }
+.project-row:hover .project-status { border-color: var(--mint); background: #73f5c510; }
+.partner-tools span { transition: transform .2s, background .2s, border-color .2s; }
+.partner-tools span:hover { transform: translateY(-2px); border-color: var(--mint); background: #73f5c51a; }
+#back-top { box-shadow: 0 10px 30px #0005; }
+#back-top:hover { border-color: var(--lime); color: var(--lime); transform: translateY(-3px); }
+html.js-ready .reveal.visible .card,
+html.js-ready .reveal.visible .skill-card,
+html.js-ready .reveal.visible .step,
+html.js-ready .reveal.visible .partner-card {
+  animation: item-enter .48s both;
+}
+html.js-ready .reveal.visible :is(.card, .skill-card, .step, .partner-card):nth-child(2) { animation-delay: .07s; }
+html.js-ready .reveal.visible :is(.card, .skill-card, .step, .partner-card):nth-child(3) { animation-delay: .14s; }
+@keyframes item-enter { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+@media (pointer: fine) {
+  .hero { --pointer-x: 74%; --pointer-y: 38%; }
+}
+@media (max-width: 800px) {
+  .hero::before { inset: -8px; opacity: .45; }
+  .step:hover { transform: translateX(2px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero::before { display: none; }
+  .chip, .step, .partner-tools span, .project-status, #back-top { transition: none; }
+  html.js-ready .reveal.visible :is(.card, .skill-card, .step, .partner-card) { animation: none; }
+}
