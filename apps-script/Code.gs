@@ -12,11 +12,7 @@ function submitContact(formData) {
   if (!formData || typeof formData !== "object") {
     throw new Error("Biểu mẫu chưa hợp lệ. Vui lòng tải lại trang và thử lại.");
   }
-
-  // Honeypot: quietly ignore automated submissions.
-  if (String(formData.website || "").trim()) {
-    return { ok: true };
-  }
+  if (String(formData.website || "").trim()) return { ok: true };
 
   const name = cleanField(formData.name, 80, "Tên", false);
   const message = cleanField(formData.message, 3000, "Lời nhắn", true);
@@ -26,11 +22,12 @@ function submitContact(formData) {
   const lock = LockService.getScriptLock();
   lock.waitLock(10000);
   try {
-    const sheet = SpreadsheetApp
-      .openById(SPREADSHEET_ID)
-      .getSheetByName(SHEET_NAME);
+    const spreadsheet = SpreadsheetApp.getActiveSpreadsheet();
+    if (!spreadsheet || spreadsheet.getId() !== SPREADSHEET_ID) {
+      throw new Error("Không thể xác định bảng tính nhận lời nhắn.");
+    }
+    const sheet = spreadsheet.getSheetByName(SHEET_NAME);
     if (!sheet) throw new Error("Không tìm thấy trang tính nhận tin nhắn.");
-
     sheet.appendRow([
       new Date(),
       safeSheetText(name),
@@ -49,13 +46,10 @@ function cleanField(value, maxLength, label, required) {
     .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, "")
     .trim();
   if (required && !text) throw new Error("Vui lòng nhập lời nhắn.");
-  if (text.length > maxLength) {
-    throw new Error(label + " dài quá giới hạn " + maxLength + " ký tự.");
-  }
+  if (text.length > maxLength) throw new Error(label + " dài quá giới hạn " + maxLength + " ký tự.");
   return text;
 }
 
 function safeSheetText(value) {
-  // Prevent visitor input from being interpreted as a spreadsheet formula.
   return /^[=+@-]/.test(value) ? "'" + value : value;
 }
