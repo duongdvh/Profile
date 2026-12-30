@@ -1,4 +1,22 @@
+<p align="right"><a href="./README.md"><img alt="Tiếng Việt" src="https://img.shields.io/badge/VN-Ti%E1%BA%BFng%20Vi%E1%BB%87t-138c78?style=for-the-badge"></a> <a href="./README.en.md"><img alt="English" src="https://img.shields.io/badge/EN-English-355d91?style=for-the-badge"></a></p>
+
 # Profile Website Guide / Hướng dẫn website Profile
+<p align="center"><strong>Portfolio cá nhân AI × Web với dự án, kỹ năng và thông tin liên hệ.</strong></p>
+
+<p align="center">[Xem website](https://duongdvh.github.io/Profile/) · [GitHub](https://github.com/duongdvh/Profile)</p>
+
+<p align="center"><img src="images/picture.jpg" width="880" alt="Profile · HACKATO"></p>
+
+<p align="center"><sub>Ảnh chân dung công khai của dự án, không phải ảnh chụp trang web.</sub></p>
+
+| Điểm nổi bật | Nội dung |
+|---|---|
+| 01 | Dự án nổi bật |
+| 02 | Giới thiệu và kỹ năng |
+| 03 | Ảnh chân dung, liên hệ |
+
+---
+
 
 Tài liệu này giới thiệu cấu trúc, công nghệ và cách tùy chỉnh website Profile của **Đào Văn Hải Dương · HACKATO**. Chọn ngôn ngữ muốn xem:
 
