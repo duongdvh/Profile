@@ -616,8 +616,46 @@
     setText("#visits-today", new Intl.NumberFormat("vi-VN").format(total));
   }
 
+  function showActiveVisitors() {
+    const target = document.querySelector("#visitors-active");
+    if (!target) return;
+
+    const activityKey = "profile-visitor-activity";
+    const randomInt = (min, max) => min + Math.floor(Math.random() * (max - min + 1));
+    let count = randomInt(1, 20);
+
+    function update(change) {
+      count = Math.max(1, Math.min(20, count + change));
+      target.textContent = count;
+    }
+
+    function tick() {
+      window.setTimeout(() => {
+        if (document.visibilityState === "visible") {
+          const arrivals = count < 20 && (count === 1 || Math.random() < 0.7);
+          update(arrivals ? randomInt(1, 5) : -randomInt(1, 3));
+        }
+        tick();
+      }, randomInt(12000, 38000));
+    }
+
+    // A newly opened copy also bumps the count in other tabs of the same browser.
+    window.addEventListener("storage", event => {
+      if (event.key === activityKey && event.newValue) update(randomInt(1, 5));
+    });
+    try {
+      localStorage.setItem(activityKey, Date.now() + ":" + Math.random());
+    } catch {
+      // The local counter still works when browser storage is disabled.
+    }
+
+    update(0);
+    tick();
+  }
+
   async function initialize() {
     showDailyVisits();
+    showActiveVisitors();
     document.documentElement.classList.add("js-ready");
     renderProfile(PROFILE_DATA);
     setupNavigation();
