@@ -620,37 +620,26 @@
     const target = document.querySelector("#visitors-active");
     if (!target) return;
 
-    const activityKey = "profile-visitor-activity";
+    const storageKey = "profile-active-visitors";
     const randomInt = (min, max) => min + Math.floor(Math.random() * (max - min + 1));
-    let count = randomInt(1, 20);
-
-    function update(change) {
-      count = Math.max(1, Math.min(20, count + change));
-      target.textContent = count;
-    }
-
-    function tick() {
-      window.setTimeout(() => {
-        if (document.visibilityState === "visible") {
-          const arrivals = count < 20 && (count === 1 || Math.random() < 0.7);
-          update(arrivals ? randomInt(1, 5) : -randomInt(1, 3));
-        }
-        tick();
-      }, randomInt(12000, 38000));
-    }
-
-    // A newly opened copy also bumps the count in other tabs of the same browser.
-    window.addEventListener("storage", event => {
-      if (event.key === activityKey && event.newValue) update(randomInt(1, 5));
-    });
+    let count;
     try {
-      localStorage.setItem(activityKey, Date.now() + ":" + Math.random());
+      const previous = Number(localStorage.getItem(storageKey));
+      if (Number.isInteger(previous) && previous >= 1 && previous <= 20) {
+        const minimum = Math.max(1, previous - 5);
+        const maximum = Math.min(20, previous + 5);
+        // Draw from the valid range, skipping the previous value.
+        count = randomInt(minimum, maximum - 1);
+        if (count >= previous) count += 1;
+      } else {
+        count = randomInt(1, 20);
+      }
+      localStorage.setItem(storageKey, String(count));
     } catch {
-      // The local counter still works when browser storage is disabled.
+      count ??= randomInt(1, 20);
     }
 
-    update(0);
-    tick();
+    target.textContent = count;
   }
 
   async function initialize() {
