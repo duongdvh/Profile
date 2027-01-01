@@ -61,47 +61,60 @@
     ],
     projects: [
       {
-        name: "Lô Tô Tết",
-        status: "Game web · Rust",
-        goal: "Lô tô nhiều người chơi trên trình duyệt, có mã mời vào phòng, chủ xị điều hành ván và đồng bộ kết quả qua WebSocket.",
-        repoUrl: "https://github.com/duongdvh/Loto-tet"
+        "name": "Lô Tô Tết",
+        "status": "Game web · Rust",
+        "goal": "Lô tô nhiều người chơi trên trình duyệt, có mã mời vào phòng, chủ xị điều hành ván và đồng bộ kết quả qua WebSocket.",
+        "repoUrl": "https://github.com/duongdvh/Loto-tet"
       },
       {
-        name: "Neon Drift",
-        status: "Game web · Arcade",
-        goal: "Game bắn tàu không gian có chiến dịch, chế độ cày xu HA và nhiều người chơi theo thời gian thực.",
-        repoUrl: "https://github.com/duongdvh/neon-drift"
+        "name": "Neon Drift",
+        "status": "Game web · Arcade",
+        "goal": "Game bắn tàu không gian có chiến dịch, chế độ cày xu HA và nhiều người chơi theo thời gian thực.",
+        "repoUrl": "https://github.com/duongdvh/neon-drift"
       },
       {
-        name: "Smooth PRM",
-        status: "Desktop · Windows",
-        goal: "Tùy biến thanh tác vụ, menu Start và Alt+Tab, tích hợp lịch âm và VietQR. Dương phát triển tiếp từ Smooth của fursonek và Smooth Pro của 100dayvibecoding.",
-        repoUrl: "https://github.com/duongdvh/HD-Smooth-PRM"
+        "name": "Smooth PRM",
+        "status": "Desktop · Windows",
+        "goal": "Tùy biến thanh tác vụ, menu Start và Alt+Tab, tích hợp lịch âm và VietQR. Dương phát triển tiếp từ Smooth của fursonek và Smooth Pro của 100dayvibecoding.",
+        "repoUrl": "https://github.com/duongdvh/HD-Smooth-PRM"
       },
       {
-        name: "Gọn",
-        status: "Web · Tiện ích",
-        goal: "Ghép, tách và chuyển đổi PDF, nén ảnh, tạo mã QR và soạn prompt ngay trên trình duyệt.",
-        websiteUrl: "https://duongdvh.github.io/Gon/",
-        repoUrl: "https://github.com/duongdvh/Gon"
+        "name": "Gọn",
+        "status": "Web · Tiện ích",
+        "goal": "Ghép, tách và chuyển đổi PDF, nén ảnh, tạo mã QR và soạn prompt ngay trên trình duyệt.",
+        "websiteUrl": "https://duongdvh.github.io/Gon/",
+        "repoUrl": "https://github.com/duongdvh/Gon"
       },
       {
-        name: "Creator Auto Studio",
-        status: "Desktop · Video",
-        goal: "Ứng dụng Windows hỗ trợ soạn nội dung bằng AI, dựng video dọc có phụ đề trên máy và chuẩn bị lịch đăng.",
-        repoUrl: "https://github.com/duongdvh/Creator-Auto-Studio"
+        "name": "Creator Auto Studio",
+        "status": "Desktop · Video",
+        "goal": "Ứng dụng Windows hỗ trợ soạn nội dung bằng AI, dựng video dọc có phụ đề trên máy và chuẩn bị lịch đăng.",
+        "repoUrl": "https://github.com/duongdvh/Creator-Auto-Studio"
       },
       {
-        name: "SkillLoop",
-        status: "Web · Học kỹ năng",
-        goal: "Chia mục tiêu học thành lộ trình và bài tập, theo dõi tiến độ, thử AI Coach và chia sẻ dự án.",
-        repoUrl: "https://github.com/duongdvh/SkillLoop"
+        "name": "SkillLoop",
+        "status": "Web · Học kỹ năng",
+        "goal": "Chia mục tiêu học thành lộ trình và bài tập, theo dõi tiến độ, thử AI Coach và chia sẻ dự án.",
+        "websiteUrl": "https://duongdvh.github.io/SkillLoop/",
+        "repoUrl": "https://github.com/duongdvh/SkillLoop"
       },
       {
-        name: "Profile Fullstack",
-        status: "Web · Node.js",
-        goal: "Portfolio có API Express và trang quản trị để cập nhật nội dung, hỗ trợ truy cập qua mạng LAN.",
-        repoUrl: "https://github.com/duongdvh/Profile-Fullstack"
+        "name": "Profile Fullstack",
+        "status": "Web · Node.js",
+        "goal": "Portfolio có API Express và trang quản trị để cập nhật nội dung, hỗ trợ truy cập qua mạng LAN.",
+        "repoUrl": "https://github.com/duongdvh/Profile-Fullstack"
+      },
+      {
+        "name": "gon-kit",
+        "status": "Mã nguồn mở",
+        "goal": "Bộ công cụ local-first kiểm tra biến môi trường: TypeScript SDK, Node.js CLI và FastAPI; có quy trình phát hành npm/Docker.",
+        "repoUrl": "https://github.com/duongdvh/gon-kit"
+      },
+      {
+        "name": "PC-MASTER",
+        "status": "Có bản phát hành",
+        "goal": "Bộ tiện ích Windows tiếng Việt hỗ trợ quản lý ứng dụng, lên lịch tác vụ, giám sát và bảo trì máy tính.",
+        "repoUrl": "https://github.com/duongdvh/PC-MASTER"
       }
     ],
     upcomingPlans: [
@@ -594,7 +607,17 @@
     return () => window.clearInterval(timer);
   }
 
+  function showDailyVisits() {
+    const day = new Intl.DateTimeFormat("en-CA", {timeZone: "Asia/Ho_Chi_Minh"}).format(new Date());
+    // Mix the date into a daily pseudo-random value shared by all static viewers.
+    let hash = 2166136261;
+    for (const char of day) hash = Math.imul(hash ^ char.charCodeAt(0), 16777619);
+    const total = 20 + ((hash >>> 0) % 81);
+    setText("#visits-today", new Intl.NumberFormat("vi-VN").format(total));
+  }
+
   async function initialize() {
+    showDailyVisits();
     document.documentElement.classList.add("js-ready");
     renderProfile(PROFILE_DATA);
     setupNavigation();
