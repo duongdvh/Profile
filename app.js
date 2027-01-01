@@ -267,6 +267,37 @@
     }));
   }
 
+  function renderFeaturedProjects(projects) {
+    const search = document.querySelector("#project-search");
+    const category = document.querySelector("#project-category");
+    const rows = document.querySelector("#project-rows");
+    const groups = {
+      games: ["loto-tet", "neon-drift"],
+      web: ["loto-tet", "neon-drift", "gon", "skillloop", "profile-fullstack"],
+      windows: ["hd-smooth-prm", "creator-auto-studio", "pc-master"],
+      tools: ["gon", "gon-kit", "hd-smooth-prm", "pc-master"]
+    };
+    const searchable = value => value.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").replace(/đ/g, "d");
+
+    function applyFilters() {
+      const query = searchable(search.value.trim());
+      const matches = projects.filter(project => {
+        const slug = project.repoUrl?.split("/").filter(Boolean).at(-1)?.toLowerCase();
+        const inGroup = category.value === "all" || groups[category.value]?.includes(slug);
+        return inGroup && searchable([project.name, project.status, project.goal, slug].join(" ")).includes(query);
+      });
+      renderProjects(rows, matches);
+      setText("#project-results", matches.length
+        ? matches.length + " / " + projects.length + " dự án"
+        : "Không tìm thấy dự án phù hợp.");
+    }
+
+    // Rebind to the latest projects when the optional profile API returns an update.
+    search.oninput = applyFilters;
+    category.onchange = applyFilters;
+    applyFilters();
+  }
+
   function renderUpcoming(container, plans) {
     if (!container) return;
     container.replaceChildren(...plans.map(plan => {
@@ -346,7 +377,7 @@
     renderCards(document.querySelector("#skill-cards"), data.skills, "skill");
     setText("#skills-note", data.skillsNote);
     renderSteps(document.querySelector("#approach-steps"), data.approach);
-    renderProjects(document.querySelector("#project-rows"), data.projects);
+    renderFeaturedProjects(data.projects);
     renderUpcoming(document.querySelector("#roadmap-rows"), data.upcomingPlans);
     renderCards(document.querySelector("#future-feature-cards"), data.futureFeatures, "focus");
     setText("#collaboration-summary", data.collaboration.summary);
@@ -607,12 +638,25 @@
     return () => window.clearInterval(timer);
   }
 
+  function randomInt(min, max) {
+    return min + Math.floor(Math.random() * (max - min + 1));
+  }
+
   function showDailyVisits() {
     const day = new Intl.DateTimeFormat("en-CA", {timeZone: "Asia/Ho_Chi_Minh"}).format(new Date());
-    // Mix the date into a daily pseudo-random value shared by all static viewers.
-    let hash = 2166136261;
-    for (const char of day) hash = Math.imul(hash ^ char.charCodeAt(0), 16777619);
-    const total = 20 + ((hash >>> 0) % 81);
+    const storageKey = "profile-daily-visit-total";
+    let total = randomInt(20, 100);
+    try {
+      const [previousDay, previousTotal] = (localStorage.getItem(storageKey) || "").split(":");
+      const count = Number(previousTotal);
+      if (previousDay === day && Number.isSafeInteger(count) && count >= 20 && count <= Number.MAX_SAFE_INTEGER - 5) {
+        total = count + randomInt(1, 5);
+      }
+      localStorage.setItem(storageKey, day + ":" + total);
+    } catch {
+      // Without storage, show a baseline for this page load.
+    }
+
     setText("#visits-today", new Intl.NumberFormat("vi-VN").format(total));
   }
 
@@ -621,7 +665,6 @@
     if (!target) return;
 
     const storageKey = "profile-active-visitors";
-    const randomInt = (min, max) => min + Math.floor(Math.random() * (max - min + 1));
     let count;
     try {
       const previous = Number(localStorage.getItem(storageKey));

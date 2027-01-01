@@ -141,6 +141,35 @@ main { padding: 28px 0 64px; }
 .skills-note { display: flex; align-items: center; gap: 10px; margin: 16px 0 0; color: var(--muted); font-size: .86rem; }
 .ai-quote { display: block; max-width: 250px; color: #c9d9d1; line-height: 1.42; transition: opacity .18s, transform .18s; }
 .ai-quote.quote-changing { opacity: 0; transform: translateY(5px); }
+.project-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+}
+.project-controls label {
+  display: grid;
+  flex: 1 1 250px;
+  gap: 5px;
+  min-width: 0;
+  color: var(--muted);
+  font-size: .85rem;
+}
+.project-controls input,
+.project-controls select {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 7px 10px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 1rem;
+  color-scheme: dark;
+}
+.project-controls :focus-visible { outline: 2px solid var(--mint); outline-offset: 2px; }
+.project-results { min-height: 1.35em; margin: 9px 0 12px; color: var(--muted); font-size: .85rem; }
 .project-table-wrap { overflow: hidden; border: 1px solid #73f5c544; border-radius: var(--radius); background: linear-gradient(135deg, #10221d, #0a1513 62%, #101b29); box-shadow: 0 20px 60px #0004; }
 .project-table { width: 100%; border-collapse: collapse; text-align: left; }
 .project-table th { padding: 16px 21px; background: linear-gradient(90deg, #73f5c51c, #93b8ff12); color: var(--mint); font-size: .69rem; letter-spacing: .12em; text-transform: uppercase; }

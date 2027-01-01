@@ -13,8 +13,8 @@
   <meta property="og:image" content="https://duongdvh.github.io/Profile/images/picture.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <title>Đào Văn Hải Dương | Freelancer | All things IT & AI</title>
-  <link rel="stylesheet" href="./style.css?v=20270102-active-visitors">
-  <script src="./app.js?v=20270102-visitors-on-load" defer></script>
+  <link rel="stylesheet" href="./style.css?v=20270102-daily-project-filters">
+  <script src="./app.js?v=20270102-daily-project-filters" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#content">Bỏ qua đến nội dung chính</a>
@@ -137,6 +137,21 @@
         <div><div class="section-kicker">05 / Dự án</div><h2>Dự án tiêu biểu</h2></div>
         <p>Từ game web nhiều người chơi đến tiện ích trình duyệt và ứng dụng Windows.</p>
       </div>
+      <div class="project-controls">
+        <label for="project-search">Tìm dự án
+          <input type="search" id="project-search" placeholder="Tên, công nghệ hoặc tính năng">
+        </label>
+        <label for="project-category">Nhóm dự án
+          <select id="project-category">
+            <option value="all">Tất cả</option>
+            <option value="games">Game</option>
+            <option value="web">Web</option>
+            <option value="windows">Windows</option>
+            <option value="tools">Tiện ích</option>
+          </select>
+        </label>
+      </div>
+      <p id="project-results" class="project-results" role="status"></p>
       <div class="project-table-wrap">
         <table class="project-table">
           <thead><tr><th scope="col">Tên dự án</th><th scope="col">Giới thiệu dự án</th></tr></thead>
@@ -238,7 +253,7 @@
 
   <footer class="wrap"><span id="footer-copy">© 2026 Đào Văn Hải Dương · HACKATO · Freelancer | All things IT & AI</span>
     <div class="footer-visits">
-      <div><span>Lượt truy cập hôm nay</span> <strong id="visits-today">—</strong></div>
+      <div><span title="Ước tính">Lượt truy cập hôm nay</span> <strong id="visits-today">—</strong></div>
       <div title="Ước tính"><span class="footer-activity-dot" aria-hidden="true"></span><span>Đang truy cập</span> <strong id="visitors-active">—</strong></div>
     </div>
     <div class="footer-links"><a href="https://github.com/duongdvh/Profile#readme">Tài liệu website</a><a href="#top">Trở về đầu trang ↑</a></div></footer>
