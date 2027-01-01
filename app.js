@@ -61,23 +61,47 @@
     ],
     projects: [
       {
-        name: "SkillLoop",
-        status: "Đang phát triển",
-        goal: "Giúp mọi người học kỹ năng bằng mục tiêu nhỏ, lộ trình thực hành, AI Coach và cộng đồng; hướng tới lưu tiến độ khi cấu hình Supabase.",
-        repoUrl: "https://github.com/duongdvh/SkillLoop"
+        name: "Lô Tô Tết",
+        status: "Game web · Rust",
+        goal: "Lô tô nhiều người chơi trên trình duyệt, có mã mời vào phòng, chủ xị điều hành ván và đồng bộ kết quả qua WebSocket.",
+        repoUrl: "https://github.com/duongdvh/Loto-tet"
+      },
+      {
+        name: "Neon Drift",
+        status: "Game web · Arcade",
+        goal: "Game bắn tàu không gian có chiến dịch, chế độ cày xu HA và nhiều người chơi theo thời gian thực.",
+        repoUrl: "https://github.com/duongdvh/neon-drift"
+      },
+      {
+        name: "Smooth PRM",
+        status: "Desktop · Windows",
+        goal: "Tùy biến thanh tác vụ, menu Start và Alt+Tab, tích hợp lịch âm và VietQR. Dương phát triển tiếp từ Smooth của fursonek và Smooth Pro của 100dayvibecoding.",
+        repoUrl: "https://github.com/duongdvh/HD-Smooth-PRM"
       },
       {
         name: "Gọn",
-        status: "Đang mở rộng",
-        goal: "Gom tiện ích số và công cụ Idea → AI vào một website dễ dùng, ưu tiên riêng tư và xử lý tệp ngay trên thiết bị.",
+        status: "Web · Tiện ích",
+        goal: "Ghép, tách và chuyển đổi PDF, nén ảnh, tạo mã QR và soạn prompt ngay trên trình duyệt.",
         websiteUrl: "https://duongdvh.github.io/Gon/",
         repoUrl: "https://github.com/duongdvh/Gon"
       },
       {
-        name: "Creator-Auto-Studio",
-        status: "Đang phát triển",
-        goal: "Ứng dụng desktop local-first để tạo video ngắn, quản lý AI Skills, render video dọc và chuẩn bị lịch nội dung cho YouTube, Facebook Page và TikTok.",
+        name: "Creator Auto Studio",
+        status: "Desktop · Video",
+        goal: "Ứng dụng Windows hỗ trợ soạn nội dung bằng AI, dựng video dọc có phụ đề trên máy và chuẩn bị lịch đăng.",
         repoUrl: "https://github.com/duongdvh/Creator-Auto-Studio"
+      },
+      {
+        name: "SkillLoop",
+        status: "Web · Học kỹ năng",
+        goal: "Chia mục tiêu học thành lộ trình và bài tập, theo dõi tiến độ, thử AI Coach và chia sẻ dự án.",
+        repoUrl: "https://github.com/duongdvh/SkillLoop"
+      },
+      {
+        name: "Profile Fullstack",
+        status: "Web · Node.js",
+        goal: "Portfolio có API Express và trang quản trị để cập nhật nội dung, hỗ trợ truy cập qua mạng LAN.",
+        repoUrl: "https://github.com/duongdvh/Profile-Fullstack"
       }
     ],
     upcomingPlans: [
@@ -224,7 +248,7 @@
       if (project.repoUrl) links.append(externalLink("Mã nguồn ↗", project.repoUrl));
       if (links.childElementCount) nameCell.append(links);
       const goalCell = element("td", "project-goal-cell", project.goal);
-      goalCell.dataset.label = "Mục tiêu hướng đến";
+      goalCell.dataset.label = "Giới thiệu dự án";
       row.append(nameCell, goalCell);
       return row;
     }));
